@@ -1,0 +1,37 @@
+{
+  "domain": "fumis_air",
+  "name": "Fumis AIR",
+  "bluetooth": [
+    {
+      "connectable": true,
+      "local_name": "Fumis AIR",
+      "service_uuid": "0000fff0-0000-1000-8000-00805f9b34fb"
+    },
+    {
+      "connectable": true,
+      "local_name": "Senso",
+      "service_uuid": "0000fff0-0000-1000-8000-00805f9b34fb"
+    },
+    {
+      "connectable": true,
+      "local_name": "AirMaster",
+      "service_uuid": "0000fff0-0000-1000-8000-00805f9b34fb"
+    },
+    {
+      "connectable": true,
+      "local_name": "Air+",
+      "service_uuid": "0000fff0-0000-1000-8000-00805f9b34fb"
+    }
+  ],
+  "categories": ["climate.thermostats_heating"],
+  "codeowners": ["@Sopsy"],
+  "config_flow": true,
+  "connectivity": ["bluetooth"],
+  "dependencies": ["bluetooth", "bluetooth_adapters", "integration"],
+  "documentation": "https://github.com/sopsy/ha-fumis-air/blob/master/README.md",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/sopsy/ha-fumis-air/issues",
+  "requirements": [],
+  "version": "1.0.0"
+}

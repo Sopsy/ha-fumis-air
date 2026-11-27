@@ -1,0 +1,21 @@
+profiles:
+  - name: "Fumis AIR"
+    profile: airmaster.yaml
+    advertised_names:
+      - "AirMaster"
+      - "Fumis AIR"
+  - name: "Austroflamm Air+Control"
+    profile: airmaster.yaml
+    advertised_names:
+      - "AirMaster"
+      - "Air+"
+      - "Fumis AIR"
+  - name: "Barbas Opti-Air"
+    profile: airmaster.yaml
+    advertised_names:
+      - "AirMaster"
+  - name: "Tulikivi Senso"
+    profile: senso.yaml
+    advertised_names:
+      - "AirMaster"
+      - "Senso"
