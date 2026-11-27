@@ -1,0 +1,52 @@
+profiles:
+  - name: "Fumis AIR"
+    profile: airmaster.yaml
+    advertised_names:
+      - "AirMaster"
+      - "Fumis AIR"
+    languages:
+      - "english"
+      - "slovenian"
+      - "german"
+      - "italian"
+      - "french"
+      - "spanish"
+      - "portuguese"
+      - "danish"
+      - "dutch"
+      - "finnish"
+      - "swedish"
+  - name: "Austroflamm Air+Control"
+    profile: airmaster.yaml
+    advertised_names:
+      - "AirMaster"
+      - "Air+"
+      - "Fumis AIR"
+    languages:
+      - "english"
+      - "german"
+      - "italian"
+      - "french"
+      - "spanish"
+      - "dutch"
+  - name: "Barbas Opti-Air"
+    profile: airmaster.yaml
+    advertised_names:
+      - "AirMaster"
+    languages:
+      - "english"
+      - "french"
+      - "dutch"
+  - name: "Tulikivi Senso"
+    profile: senso.yaml
+    advertised_names:
+      - "AirMaster"
+      - "Senso"
+    languages:
+      - "english"
+      - "german"
+      - "italian"
+      - "french"
+      - "dutch"
+      - "finnish"
+      - "swedish"
