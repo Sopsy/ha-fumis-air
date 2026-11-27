@@ -1,0 +1,857 @@
+_maps:
+  combustion_phase: &combustion_phase
+    0: "Off"
+    1: "Firing up"
+    2: "Check fire"
+    3: "Burning"
+    4: "Burnout"
+    5: "Low fire"
+    6: "Shut down"
+  fuel_slots: &fuel_slots
+    1: "Soft wood"
+    2: "Hard wood"
+    3: "Pellets"
+    4: "Custom 1"
+    5: "Custom 2"
+  percentage_select: &percentage_select
+    native_unit_of_measurement: "%"
+    platform: "select"
+    validate: {min: 0, max: 100}
+    value_map_match: "upper_bound"
+    value_map:
+      0: "Off"
+      25: "Low"
+      50: "Medium"
+      75: "High"
+      100: "Max"
+    entity_registry_enabled_default: true
+    installer_only: false
+  display_options:
+    0x0004: "Firebox temperature"
+    0x0080: "Heat charge"
+    0x0100: "Air regulator position"
+    0x0200: "Heat output"
+  controller_faults:
+    0x0008: "Too many overheating events; contact Tulikivi service"
+    0x0010: "Room overheating"
+  position_percentage: &position_percentage
+    scale: 0.1
+    native_unit_of_measurement: "%"
+    validate: {max: 1000}
+  flue_temperature_threshold: &flue_temperature_threshold
+    native_unit_of_measurement: "°C"
+    validate: {max: 1000}
+
+primary:
+  # Stored averages for each burn slot.
+  burn_history_1:
+    entity_registry_enabled_default: true
+    attributes:
+      - {register: 11531, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11541, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11551, key: average_firebox_temperature_c, signed: true}
+      - {register: 11561, key: average_core_temperature_c, signed: true}
+      - {register: 11571, key: average_flue_draft_pa, signed: true}
+      - {register: 11581, key: average_heat_charge_percent}
+  burn_history_2:
+    attributes:
+      - {register: 11532, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11542, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11552, key: average_firebox_temperature_c, signed: true}
+      - {register: 11562, key: average_core_temperature_c, signed: true}
+      - {register: 11572, key: average_flue_draft_pa, signed: true}
+      - {register: 11582, key: average_heat_charge_percent}
+  burn_history_3:
+    attributes:
+      - {register: 11533, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11543, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11553, key: average_firebox_temperature_c, signed: true}
+      - {register: 11563, key: average_core_temperature_c, signed: true}
+      - {register: 11573, key: average_flue_draft_pa, signed: true}
+      - {register: 11583, key: average_heat_charge_percent}
+  burn_history_4:
+    attributes:
+      - {register: 11534, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11544, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11554, key: average_firebox_temperature_c, signed: true}
+      - {register: 11564, key: average_core_temperature_c, signed: true}
+      - {register: 11574, key: average_flue_draft_pa, signed: true}
+      - {register: 11584, key: average_heat_charge_percent}
+  burn_history_5:
+    attributes:
+      - {register: 11535, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11545, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11555, key: average_firebox_temperature_c, signed: true}
+      - {register: 11565, key: average_core_temperature_c, signed: true}
+      - {register: 11575, key: average_flue_draft_pa, signed: true}
+      - {register: 11585, key: average_heat_charge_percent}
+  burn_history_6:
+    attributes:
+      - {register: 11536, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11546, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11556, key: average_firebox_temperature_c, signed: true}
+      - {register: 11566, key: average_core_temperature_c, signed: true}
+      - {register: 11576, key: average_flue_draft_pa, signed: true}
+      - {register: 11586, key: average_heat_charge_percent}
+  burn_history_7:
+    attributes:
+      - {register: 11537, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11547, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11557, key: average_firebox_temperature_c, signed: true}
+      - {register: 11567, key: average_core_temperature_c, signed: true}
+      - {register: 11577, key: average_flue_draft_pa, signed: true}
+      - {register: 11587, key: average_heat_charge_percent}
+  burn_history_8:
+    attributes:
+      - {register: 11538, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11548, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11558, key: average_firebox_temperature_c, signed: true}
+      - {register: 11568, key: average_core_temperature_c, signed: true}
+      - {register: 11578, key: average_flue_draft_pa, signed: true}
+      - {register: 11588, key: average_heat_charge_percent}
+  burn_history_9:
+    attributes:
+      - {register: 11539, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11549, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11559, key: average_firebox_temperature_c, signed: true}
+      - {register: 11569, key: average_core_temperature_c, signed: true}
+      - {register: 11579, key: average_flue_draft_pa, signed: true}
+      - {register: 11589, key: average_heat_charge_percent}
+  burn_history_10:
+    attributes:
+      - {register: 11540, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11550, key: average_heat_output_kw, scale: 0.001}
+      - {register: 11560, key: average_firebox_temperature_c, signed: true}
+      - {register: 11570, key: average_core_temperature_c, signed: true}
+      - {register: 11580, key: average_flue_draft_pa, signed: true}
+      - {register: 11590, key: average_heat_charge_percent}
+  # Senso operating status codes, including door-open status.
+  status:
+    value_map:
+      0: "Standby"
+      1: "Ignition"
+      2: "Burning"
+      3: "Embers"
+      4: "Door open"
+  # Fuel-addition advice.
+  advice:
+    register: 10503
+    name: "Fuel advice"
+    icon: "mdi:comment-text-outline"
+    update_frequency: "fast"
+    entity_registry_enabled_default: true
+    value_map:
+      0: "No advice"
+      1: "Add wood"
+      2: "Do not add wood"
+      3: "Do not add pellets"
+  # Firebox temperature.
+  firebox_temperature:
+    register: 10243
+    name: "Firebox temperature"
+    icon: "mdi:thermometer-high"
+    signed: true
+    native_unit_of_measurement: "°C"
+    entity_registry_enabled_default: true
+    update_frequency: "fast"
+    device_class: "temperature"
+    state_class: "measurement"
+    suggested_display_precision: 0
+  # Calculated heat charge as a percentage.
+  heat_charge:
+    register: 10262
+    name: "Heat charge"
+    icon: "mdi:gauge"
+    signed: true
+    native_unit_of_measurement: "%"
+    entity_registry_enabled_default: true
+    state_class: "measurement"
+  # Regulator opening.
+  regulator_position:
+    register: 10263
+    name: "Air regulator position"
+    icon: "mdi:valve"
+    signed: true
+    native_unit_of_measurement: "%"
+    entity_registry_enabled_default: true
+    state_class: "measurement"
+  # Current heat output of the fireplace.
+  heat_output:
+    register: 10264
+    name: "Heat output"
+    icon: "mdi:heat-wave"
+    signed: true
+    scale: 100
+    native_unit_of_measurement: "W"
+    device_class: "power"
+    entity_registry_enabled_default: true
+    state_class: "measurement"
+  # Countdown reported by the controller during manual or automatic air control.
+  manual_air_time_remaining:
+    register: 11269
+    name: "Manual air time remaining"
+    icon: "mdi:timer-outline"
+    device_class: "duration"
+    native_unit_of_measurement: "min"
+    signed: false
+    update_frequency: "medium"
+  # Remaining overheating allowance before service is due.
+  overheating_time_remaining:
+    register: 11024
+    name: "Overheating time remaining before service"
+    icon: "mdi:wrench-clock"
+    signed: false
+    device_class: "duration"
+    native_unit_of_measurement: "h"
+  # Motor faults reported by Senso.
+  motor_error:
+    bitmask_map:
+      0x0008: "Motor 4 error"
+      0x0010: "Motor 5 error"
+  # Open-circuit and short-circuit faults for Senso sensors.
+  sensor_error:
+    bitmask_map:
+      0x0001: "Firebox sensor open"
+      0x0002: "Stone sensor open"
+      0x0004: "Room sensor open"
+      0x0008: "Door sensor open"
+      0x0100: "Firebox sensor short"
+      0x0200: "Stone sensor short"
+      0x0400: "Room sensor short"
+      0x0800: "Door sensor short"
+  heat_control_mode:
+    register: 11266
+    name: "Heat control mode"
+    icon: "mdi:tune-variant"
+    value_mask: 16
+    value_map:
+      0: "Fixed power"
+      16: "Temperature adjustment"
+
+config:
+  reset_service_timer:
+    register: 11025
+    commands: [{register: "@reset_service_timer", value: 1}]
+  controller_language:
+    value_map:
+      0: "English"
+      1: "German"
+      2: "Italian"
+      3: "French"
+      4: "Dutch"
+      5: "Finnish"
+      6: "Swedish"
+  # Selects a standard or controller-supported custom fuel profile.
+  fuel_type:
+    register: 11270
+    name: "Fuel type"
+    icon: "mdi:fireplace"
+    platform: "select"
+    value_mask: 31
+    value_map: *fuel_slots
+    write_command: 11271
+    poll_dependencies: [fuel_profile_count]
+    entity_registry_enabled_default: true
+    installer_only: false
+  factory_reset:
+    register: "@status"
+    name: "Factory reset controller"
+    icon: "mdi:restore-alert"
+    platform: "button"
+    commands: [{register: 11023, value: 1}]
+    disconnect: true
+  room_temperature_setpoint:
+    register: 5638
+    name: "Room temperature setpoint"
+    icon: "mdi:thermometer"
+    scale: 0.1
+    native_unit_of_measurement: "°C"
+    platform: "number"
+    behavior: room_temperature
+    validate: {min: 0, max: 500}
+    installer_only: false
+    poll_dependencies: [minimum_room_temperature_setpoint, maximum_room_temperature_setpoint]
+  # Enables the air-control response to the room temperature setpoint.
+  room_temperature_control:
+    register: 5642
+    name: "Room temperature control"
+    icon: "mdi:thermostat"
+    platform: "switch"
+    on_mask: 2
+    require_mask: 1
+    installer_only: false
+  display_brightness:
+    register: 7694
+    name: "Display brightness"
+    icon: "mdi:brightness-6"
+    <<: *percentage_select
+  beeper_volume:
+    register: 7695
+    name: "Beeper volume"
+    icon: "mdi:volume-high"
+    <<: *percentage_select
+  # Heat output at maximum core temperature, used to estimate current output.
+  heat_output_reference:
+    register: 7696
+    name: "Heat output reference"
+    icon: "mdi:gauge-full"
+    scale: 0.1
+    native_unit_of_measurement: "kW"
+    platform: "number"
+    validate: {min: 0, max: 500}
+  # Maximum core temperature used in heat output and heat charge calculations.
+  maximum_core_temperature:
+    register: 7697
+    name: "Maximum core temperature"
+    icon: "mdi:thermometer-chevron-up"
+    native_unit_of_measurement: "°C"
+    platform: "number"
+    validate: {min: 70, max: 160}
+  # Configured duration for manual air control, in seconds.
+  manual_air_duration:
+    register: 7701
+    name: "Manual air duration"
+    icon: "mdi:timer-cog-outline"
+    native_unit_of_measurement: "s"
+    platform: "number"
+    validate: {min: 0, max: 32000}
+  # Off phase.
+  air_flap_position_off_fuel_1:
+    register: 1
+    name: "Air flap position (Off, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_off_fuel_2:
+    register: 2
+    name: "Air flap position (Off, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_off_fuel_3:
+    register: 3
+    name: "Air flap position (Off, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_off_fuel_4:
+    register: 4
+    name: "Air flap position (Off, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_off_fuel_5:
+    register: 5
+    name: "Air flap position (Off, fuel 5)"
+    <<: *position_percentage
+  # Flue-temperature triggers for Off to Firing up.
+  firing_up_temperature_threshold_fuel_1:
+    register: 6
+    name: "Firing-up temperature threshold (fuel 1)"
+    <<: *flue_temperature_threshold
+  firing_up_temperature_threshold_fuel_2:
+    register: 7
+    name: "Firing-up temperature threshold (fuel 2)"
+    <<: *flue_temperature_threshold
+  firing_up_temperature_threshold_fuel_3:
+    register: 8
+    name: "Firing-up temperature threshold (fuel 3)"
+    <<: *flue_temperature_threshold
+  firing_up_temperature_threshold_fuel_4:
+    register: 9
+    name: "Firing-up temperature threshold (fuel 4)"
+    <<: *flue_temperature_threshold
+  firing_up_temperature_threshold_fuel_5:
+    register: 10
+    name: "Firing-up temperature threshold (fuel 5)"
+    <<: *flue_temperature_threshold
+  # Minimum dwell time in Off before a phase change.
+  minimum_time_in_off:
+    register: 11
+  # Firing-up phase.
+  air_flap_position_firing_up_fuel_1:
+    register: 257
+    name: "Air flap position (Firing up, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_firing_up_fuel_2:
+    register: 258
+    name: "Air flap position (Firing up, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_firing_up_fuel_3:
+    register: 259
+    name: "Air flap position (Firing up, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_firing_up_fuel_4:
+    register: 260
+    name: "Air flap position (Firing up, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_firing_up_fuel_5:
+    register: 261
+    name: "Air flap position (Firing up, fuel 5)"
+    <<: *position_percentage
+  # Flue-temperature triggers for Firing up to Check fire.
+  check_fire_temperature_threshold_fuel_1:
+    register: 262
+    name: "Check-fire temperature (fuel 1)"
+    <<: *flue_temperature_threshold
+  check_fire_temperature_threshold_fuel_2:
+    register: 263
+    name: "Check-fire temperature (fuel 2)"
+    <<: *flue_temperature_threshold
+  check_fire_temperature_threshold_fuel_3:
+    register: 264
+    name: "Check-fire temperature (fuel 3)"
+    <<: *flue_temperature_threshold
+  check_fire_temperature_threshold_fuel_4:
+    register: 265
+    name: "Check-fire temperature (fuel 4)"
+    <<: *flue_temperature_threshold
+  check_fire_temperature_threshold_fuel_5:
+    register: 266
+    name: "Check-fire temperature (fuel 5)"
+    <<: *flue_temperature_threshold
+  # Time the flue temperature must stay above the Check fire threshold.
+  firing_up_transition_delay:
+    register: 267
+  # Maximum time allowed in Firing up before shutdown.
+  firing_up_timeout:
+    register: 268
+  # Check-fire phase.
+  air_flap_position_check_fire_fuel_1:
+    register: 513
+    name: "Air flap position (Check fire, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_check_fire_fuel_2:
+    register: 514
+    name: "Air flap position (Check fire, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_check_fire_fuel_3:
+    register: 515
+    name: "Air flap position (Check fire, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_check_fire_fuel_4:
+    register: 516
+    name: "Air flap position (Check fire, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_check_fire_fuel_5:
+    register: 517
+    name: "Air flap position (Check fire, fuel 5)"
+    <<: *position_percentage
+  # Flue-temperature triggers for Check fire to Burning.
+  burning_temperature_threshold_fuel_1:
+    register: 518
+    name: "Burning temperature (fuel 1)"
+    <<: *flue_temperature_threshold
+  burning_temperature_threshold_fuel_2:
+    register: 519
+    name: "Burning temperature (fuel 2)"
+    <<: *flue_temperature_threshold
+  burning_temperature_threshold_fuel_3:
+    register: 520
+    name: "Burning temperature (fuel 3)"
+    <<: *flue_temperature_threshold
+  burning_temperature_threshold_fuel_4:
+    register: 521
+    name: "Burning temperature (fuel 4)"
+    <<: *flue_temperature_threshold
+  burning_temperature_threshold_fuel_5:
+    register: 522
+    name: "Burning temperature (fuel 5)"
+    <<: *flue_temperature_threshold
+  # Time the flue temperature must stay above the Burning threshold.
+  check_fire_transition_delay:
+    register: 523
+  # Maximum time allowed in Check fire before shutdown.
+  check_fire_timeout:
+    register: 524
+  # Burning phase.
+  air_flap_position_burning_fuel_1:
+    register: 769
+    name: "Air flap position (Burning, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_burning_fuel_2:
+    register: 770
+    name: "Air flap position (Burning, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_burning_fuel_3:
+    register: 771
+    name: "Air flap position (Burning, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_burning_fuel_4:
+    register: 772
+    name: "Air flap position (Burning, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_burning_fuel_5:
+    register: 773
+    name: "Air flap position (Burning, fuel 5)"
+    <<: *position_percentage
+  # Flue-temperature triggers for Burning to Burnout.
+  burnout_temperature_threshold_fuel_1:
+    register: 774
+    name: "Burnout temperature (fuel 1)"
+    <<: *flue_temperature_threshold
+  burnout_temperature_threshold_fuel_2:
+    register: 775
+    name: "Burnout temperature (fuel 2)"
+    <<: *flue_temperature_threshold
+  burnout_temperature_threshold_fuel_3:
+    register: 776
+    name: "Burnout temperature (fuel 3)"
+    <<: *flue_temperature_threshold
+  burnout_temperature_threshold_fuel_4:
+    register: 777
+    name: "Burnout temperature (fuel 4)"
+    <<: *flue_temperature_threshold
+  burnout_temperature_threshold_fuel_5:
+    register: 778
+    name: "Burnout temperature (fuel 5)"
+    <<: *flue_temperature_threshold
+  # Minimum dwell time in Burning before a phase change.
+  minimum_time_in_burning:
+    register: 779
+  # Time the flue temperature must stay below the Burnout threshold.
+  burning_to_burnout_delay:
+    register: 780
+  # Burnout phase.
+  air_flap_position_burnout_fuel_1:
+    register: 1025
+    name: "Air flap position (Burnout, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_burnout_fuel_2:
+    register: 1026
+    name: "Air flap position (Burnout, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_burnout_fuel_3:
+    register: 1027
+    name: "Air flap position (Burnout, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_burnout_fuel_4:
+    register: 1028
+    name: "Air flap position (Burnout, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_burnout_fuel_5:
+    register: 1029
+    name: "Air flap position (Burnout, fuel 5)"
+    <<: *position_percentage
+  # Flue-temperature triggers for Burnout to Burning.
+  restart_temperature_threshold_fuel_1:
+    register: 1030
+    name: "Restart temperature (fuel 1)"
+    <<: *flue_temperature_threshold
+  restart_temperature_threshold_fuel_2:
+    register: 1031
+    name: "Restart temperature (fuel 2)"
+    <<: *flue_temperature_threshold
+  restart_temperature_threshold_fuel_3:
+    register: 1032
+    name: "Restart temperature (fuel 3)"
+    <<: *flue_temperature_threshold
+  restart_temperature_threshold_fuel_4:
+    register: 1033
+    name: "Restart temperature (fuel 4)"
+    <<: *flue_temperature_threshold
+  restart_temperature_threshold_fuel_5:
+    register: 1034
+    name: "Restart temperature (fuel 5)"
+    <<: *flue_temperature_threshold
+  # Flue-temperature triggers for Burnout to Low fire.
+  low_fire_temperature_threshold_from_burnout_fuel_1:
+    register: 1035
+    name: "Low-fire temperature (from Burnout, fuel 1)"
+    <<: *flue_temperature_threshold
+  low_fire_temperature_threshold_from_burnout_fuel_2:
+    register: 1036
+    name: "Low-fire temperature (from Burnout, fuel 2)"
+    <<: *flue_temperature_threshold
+  low_fire_temperature_threshold_from_burnout_fuel_3:
+    register: 1037
+    name: "Low-fire temperature (from Burnout, fuel 3)"
+    <<: *flue_temperature_threshold
+  low_fire_temperature_threshold_from_burnout_fuel_4:
+    register: 1038
+    name: "Low-fire temperature (from Burnout, fuel 4)"
+    <<: *flue_temperature_threshold
+  low_fire_temperature_threshold_from_burnout_fuel_5:
+    register: 1039
+    name: "Low-fire temperature (from Burnout, fuel 5)"
+    <<: *flue_temperature_threshold
+  # Time the temperature condition must hold before leaving Burnout.
+  burnout_transition_delay:
+    register: 1040
+  # Maximum time allowed in Burnout before shutdown.
+  burnout_timeout:
+    register: 1041
+  # Low-fire phase.
+  air_flap_position_low_fire_fuel_1:
+    register: 1281
+    name: "Air flap position (Low fire, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_low_fire_fuel_2:
+    register: 1282
+    name: "Air flap position (Low fire, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_low_fire_fuel_3:
+    register: 1283
+    name: "Air flap position (Low fire, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_low_fire_fuel_4:
+    register: 1284
+    name: "Air flap position (Low fire, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_low_fire_fuel_5:
+    register: 1285
+    name: "Air flap position (Low fire, fuel 5)"
+    <<: *position_percentage
+  # Flue-temperature triggers for Low fire to Burning.
+  low_fire_to_burning_temperature_threshold_slot_1:
+    register: 1286
+    name: "Low fire to burning temperature (slot 1)"
+    <<: *flue_temperature_threshold
+  low_fire_to_burning_temperature_threshold_slot_2:
+    register: 1287
+    name: "Low fire to burning temperature (slot 2)"
+    <<: *flue_temperature_threshold
+  low_fire_to_burning_temperature_threshold_slot_3:
+    register: 1288
+    name: "Low fire to burning temperature (slot 3)"
+    <<: *flue_temperature_threshold
+  low_fire_to_burning_temperature_threshold_slot_4:
+    register: 1289
+    name: "Low fire to burning temperature (slot 4)"
+    <<: *flue_temperature_threshold
+  low_fire_to_burning_temperature_threshold_slot_5:
+    register: 1290
+    name: "Low fire to burning temperature (slot 5)"
+    <<: *flue_temperature_threshold
+  # Time the flue temperature must stay above the Low fire exit threshold.
+  low_fire_transition_delay:
+    register: 1291
+  # Maximum time allowed in Low fire before shutdown.
+  low_fire_timeout:
+    register: 1292
+  # Shutdown phase.
+  air_flap_position_shut_down_fuel_1:
+    register: 1537
+    name: "Air flap position (Shut down, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_shut_down_fuel_2:
+    register: 1538
+    name: "Air flap position (Shut down, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_shut_down_fuel_3:
+    register: 1539
+    name: "Air flap position (Shut down, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_shut_down_fuel_4:
+    register: 1540
+    name: "Air flap position (Shut down, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_shut_down_fuel_5:
+    register: 1541
+    name: "Air flap position (Shut down, fuel 5)"
+    <<: *position_percentage
+  # Flue-temperature triggers for Shut down to Low fire.
+  low_fire_temperature_threshold_from_shut_down_fuel_1:
+    register: 1542
+    name: "Low-fire temperature (from Shut down, fuel 1)"
+    <<: *flue_temperature_threshold
+  low_fire_temperature_threshold_from_shut_down_fuel_2:
+    register: 1543
+    name: "Low-fire temperature (from Shut down, fuel 2)"
+    <<: *flue_temperature_threshold
+  low_fire_temperature_threshold_from_shut_down_fuel_3:
+    register: 1544
+    name: "Low-fire temperature (from Shut down, fuel 3)"
+    <<: *flue_temperature_threshold
+  low_fire_temperature_threshold_from_shut_down_fuel_4:
+    register: 1545
+    name: "Low-fire temperature (from Shut down, fuel 4)"
+    <<: *flue_temperature_threshold
+  low_fire_temperature_threshold_from_shut_down_fuel_5:
+    register: 1546
+    name: "Low-fire temperature (from Shut down, fuel 5)"
+    <<: *flue_temperature_threshold
+  # Flue-temperature triggers for Shut down to Off.
+  off_temperature_threshold_fuel_1:
+    register: 1547
+    name: "Off temperature (fuel 1)"
+    <<: *flue_temperature_threshold
+  off_temperature_threshold_fuel_2:
+    register: 1548
+    name: "Off temperature (fuel 2)"
+    <<: *flue_temperature_threshold
+  off_temperature_threshold_fuel_3:
+    register: 1549
+    name: "Off temperature (fuel 3)"
+    <<: *flue_temperature_threshold
+  off_temperature_threshold_fuel_4:
+    register: 1550
+    name: "Off temperature (fuel 4)"
+    <<: *flue_temperature_threshold
+  off_temperature_threshold_fuel_5:
+    register: 1551
+    name: "Off temperature (fuel 5)"
+    <<: *flue_temperature_threshold
+  # Time the temperature condition must hold before leaving Shut down.
+  shut_down_transition_delay:
+    register: 1552
+  # Door-open settings.
+  air_flap_position_door_open_fuel_1:
+    register: 5121
+    name: "Air flap position (door open, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_door_open_fuel_2:
+    register: 5122
+    name: "Air flap position (door open, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_door_open_fuel_3:
+    register: 5123
+    name: "Air flap position (door open, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_door_open_fuel_4:
+    register: 5124
+    name: "Air flap position (door open, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_door_open_fuel_5:
+    register: 5125
+    name: "Air flap position (door open, fuel 5)"
+    <<: *position_percentage
+  # Overheating settings.
+  air_flap_position_overheating_fuel_1:
+    register: 5377
+    name: "Air flap position (overheating, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_overheating_fuel_2:
+    register: 5378
+    name: "Air flap position (overheating, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_overheating_fuel_3:
+    register: 5379
+    name: "Air flap position (overheating, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_overheating_fuel_4:
+    register: 5380
+    name: "Air flap position (overheating, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_overheating_fuel_5:
+    register: 5381
+    name: "Air flap position (overheating, fuel 5)"
+    <<: *position_percentage
+  # Minimum time the overheating condition must last before activation.
+  overheating_activation_delay:
+    register: 5382
+  # Overheating-hour allowance before service is due.
+  overheating_time_limit_before_service:
+    register: 5383
+    name: "Overheating time limit before service"
+    device_class: "duration"
+    native_unit_of_measurement: "h"
+    validate: {max: 500}
+  # Room-temperature control settings.
+  air_flap_position_room_control_fuel_1:
+    register: 5633
+    name: "Air flap position (room control, fuel 1)"
+    <<: *position_percentage
+  air_flap_position_room_control_fuel_2:
+    register: 5634
+    name: "Air flap position (room control, fuel 2)"
+    <<: *position_percentage
+  air_flap_position_room_control_fuel_3:
+    register: 5635
+    name: "Air flap position (room control, fuel 3)"
+    <<: *position_percentage
+  air_flap_position_room_control_fuel_4:
+    register: 5636
+    name: "Air flap position (room control, fuel 4)"
+    <<: *position_percentage
+  air_flap_position_room_control_fuel_5:
+    register: 5637
+    name: "Air flap position (room control, fuel 5)"
+    <<: *position_percentage
+  maximum_room_temperature_setpoint:
+    register: 5639
+    validate: {max: 500}
+  minimum_room_temperature_setpoint:
+    register: 5640
+    validate: {max: 500}
+  # Temperature band used by room-control state 2.
+  room_control_hysteresis_state_2:
+    register: 5641
+    name: "Room control hysteresis (state 2)"
+    scale: 0.1
+    native_unit_of_measurement: "°C"
+    validate: {max: 50}
+  # Phase after room control ends; zero resumes the previous phase.
+  room_control_return_phase:
+    register: 5643
+    name: "Room control return phase"
+    value_map:
+      <<: *combustion_phase
+      0: "Resume previous phase"
+  # Temperature band for leaving room-temperature control.
+  room_control_exit_hysteresis:
+    register: 5644
+    name: "Room control exit hysteresis"
+    scale: 0.1
+    native_unit_of_measurement: "°C"
+    validate: {max: 50}
+  # Delay before the controller reports a motor fault.
+  motor_fault_detection_delay:
+    register: 5890
+    name: "Motor fault detection delay"
+    native_unit_of_measurement: "s"
+    validate: {max: 1000}
+  # Sensor or function configured for board input 1.
+  input_1_type:
+    register: 7681
+  # Sensor or function configured for board input 2.
+  input_2_type:
+    register: 7682
+  # Sensor or function configured for board input 3.
+  input_3_type:
+    register: 7683
+  # Sensor or function configured for board input 4.
+  input_4_type:
+    register: 7684
+  # Function configured for board channel 5, which can also be an output.
+  io_5_mode:
+    register: 7685
+  # Function configured for board channel 6, which can also be an output.
+  io_6_mode:
+    register: 7686
+  # Input channel used for flue-gas temperature.
+  flue_temperature_input_channel:
+    register: 7687
+  # Input channel used for room temperature.
+  room_temperature_input_channel:
+    register: 7688
+  # Input channel used for external temperature 1.
+  external_temperature_1_input_channel:
+    register: 7689
+  # Input channel used for external temperature 2.
+  external_temperature_2_input_channel:
+    register: 7690
+  # Input channel used for the heat-storage stone temperature.
+  core_temperature_input_channel:
+    register: 7691
+  # Number of fuel profiles available to the controller.
+  fuel_profile_count:
+    register: 7693
+    name: "Fuel profile count"
+    validate: {min: 1, max: 5}
+  # Heat-charge threshold above the add-wood advice is not shown.
+  add_wood_advice_heat_charge_threshold:
+    register: 7698
+    name: "Add-wood advice threshold"
+    native_unit_of_measurement: "%"
+    validate: {min: 50, max: 100}
+  # Heat-charge threshold that triggers the overheating alarm.
+  overheating_alarm_heat_charge_threshold:
+    register: 7699
+    name: "Overheating alarm threshold"
+    native_unit_of_measurement: "%"
+    validate: {min: 100, max: 200}
+  # Divider used to set the 0–10 V output PWM frequency.
+  analog_output_frequency_divider:
+    register: 7700
+
+diagnostic:
+  # Fuel profile currently selected by the controller; use Fuel type to change it.
+  selected_fuel_profile:
+    register: 7692
+    name: "Selected fuel profile"
+    icon: "mdi:fireplace"
+    validate: {min: 1, max: 5}
+    value_map: *fuel_slots

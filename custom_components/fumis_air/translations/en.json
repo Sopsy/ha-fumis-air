@@ -1,0 +1,47 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Select a fireplace controller",
+        "description": "Choose a nearby supported controller. If its model is unclear, you can select it on the confirmation screen.",
+        "data": {
+          "address": "Controller"
+        }
+      },
+      "confirm": {
+        "title": "Confirm controller",
+        "description": "If prompted, select the model shown on your controller or its label. Home Assistant will check the connection when the integration starts. If your controller requires pairing, pair it on the local Bluetooth adapter or configure the ESPHome proxy to answer its passkey request. See the integration README for instructions.",
+        "data": {
+          "model": "Controller model"
+        }
+      }
+    },
+    "error": {
+      "device_not_found": "That controller is no longer available. Start setup again when it is in range."
+    },
+    "abort": {
+      "no_devices_found": "No nearby connectable supported or unnamed controllers with the required service were found.",
+      "already_configured": "This controller is already configured."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Advanced controller access",
+        "description": "Hidden removes installer settings and maintenance actions. View only adds them but blocks writes. View and edit allows writes that pass the normal safety checks.",
+        "data": {
+          "advanced_controller_access": "Advanced controller access"
+        }
+      }
+    }
+  },
+  "selector": {
+    "advanced_controller_access": {
+      "options": {
+        "hidden": "Hidden",
+        "view_only": "View only",
+        "view_edit": "View and edit"
+      }
+    }
+  }
+}

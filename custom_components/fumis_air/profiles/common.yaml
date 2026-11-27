@@ -1,0 +1,547 @@
+_maps:
+  combustion_phase: &combustion_phase
+    0: "Off"
+    1: "Firing up"
+    2: "Check fire"
+    3: "Burning"
+    4: "Burnout"
+    5: "Low fire"
+    6: "Shut down"
+  channels: &channels
+    0: "N/A"
+    1: "Input 1"
+    2: "Input 2"
+    3: "Input 3"
+    4: "Input 4"
+    5: "Input 5"
+    6: "Input 6"
+  input_configuration: &input_configuration
+    0: "N/A"
+    1: "K-Type"
+    2: "NTC"
+    3: "PT100"
+    4: "PT1000 Low"
+    5: "PT1000 High"
+    6: "Lambda"
+    7: "Tacho"
+    8: "Switch"
+    9: "Analog input"
+    10: "Output"
+  burn_history_defaults: &burn_history_defaults
+    icon: "mdi:history"
+    signed: false
+    device_class: "duration"
+    native_unit_of_measurement: "min"
+  controller_timing_seconds: &controller_timing_seconds
+    native_unit_of_measurement: "s"
+    validate: {max: 10000}
+  input_reading_diagnostic: &input_reading_diagnostic
+    icon: "mdi:sine-wave"
+    update_frequency: "fast"
+    state_class: "measurement"
+    installer_only: false
+  active_input_type: &active_input_type
+    icon: "mdi:electric-switch"
+    value_map: *input_configuration
+  voltage_reading: &voltage_reading
+    signed: false
+    scale: 0.1
+    native_unit_of_measurement: "V"
+    update_frequency: "medium"
+    state_class: "measurement"
+  motor_position: &motor_position
+    icon: "mdi:engine-outline"
+    update_frequency: "medium"
+    signed: false
+    scale: 0.1
+    native_unit_of_measurement: "%"
+  output_level: &output_level
+    icon: "mdi:export"
+    update_frequency: "medium"
+    scale: 0.1
+    native_unit_of_measurement: "%"
+  fault_sensor: &fault_sensor
+    platform: "binary_sensor"
+    entity_registry_enabled_default: true
+    update_frequency: "medium"
+  controller_faults:
+    0x0001: "Battery low"
+    0x0002: "System temperature too high"
+    0x0004: "Overheating"
+  display_options:
+    0x0001: "Room temperature"
+    0x0002: "Water temperature"
+    0x0004: "Flue gas temperature"
+    0x0008: "Oven temperature"
+    0x0010: "Core temperature"
+    0x0020: "Flue draft"
+    0x0040: "Flue oxygen"
+
+protocol:
+  actuator_test:
+    level: 500
+    duration_seconds: 2
+    channel_shift: 12
+  firmware_registers: [10501, 10502]
+  air_control:
+    automatic_mask: 256
+    position_mask: 255
+    minimum_position: 20
+    maximum_position: 100
+    preserve_position_when_automatic: true
+  output_mode: 10
+  maintenance:
+    standby_status: &standby_status 0
+    temperature_minimum_c: 0
+    temperature_limit_c: 50
+    temperature_entities: [core_temperature, firebox_temperature]
+    sensor_fault_entity: sensor_error
+
+primary:
+  # Shared presentation for the controller's ten stored burn records.
+  burn_history_1:
+    <<: *burn_history_defaults
+    register: 11521
+    name: "Burn details - latest"
+  burn_history_2:
+    <<: *burn_history_defaults
+    register: 11522
+    name: "Burn details - 2nd latest"
+  burn_history_3:
+    <<: *burn_history_defaults
+    register: 11523
+    name: "Burn details - 3rd latest"
+  burn_history_4:
+    <<: *burn_history_defaults
+    register: 11524
+    name: "Burn details - 4th latest"
+  burn_history_5:
+    <<: *burn_history_defaults
+    register: 11525
+    name: "Burn details - 5th latest"
+  burn_history_6:
+    <<: *burn_history_defaults
+    register: 11526
+    name: "Burn details - 6th latest"
+  burn_history_7:
+    <<: *burn_history_defaults
+    register: 11527
+    name: "Burn details - 7th latest"
+  burn_history_8:
+    <<: *burn_history_defaults
+    register: 11528
+    name: "Burn details - 8th latest"
+  burn_history_9:
+    <<: *burn_history_defaults
+    register: 11529
+    name: "Burn details - 9th latest"
+  burn_history_10:
+    <<: *burn_history_defaults
+    register: 11530
+    name: "Burn details - 10th latest"
+  status:
+    register: 10497
+    name: "Controller status"
+    icon: "mdi:information-outline"
+    entity_registry_enabled_default: true
+    update_frequency: "fast"
+  air_temperature:
+    register: 10241
+    name: "Room temperature"
+    icon: "mdi:home-thermometer-outline"
+    signed: true
+    scale: 0.1
+    native_unit_of_measurement: "°C"
+    device_class: "temperature"
+    state_class: "measurement"
+    entity_registry_enabled_default: true
+    update_frequency: "medium"
+  water_temperature:
+    register: 10242
+    name: "Water temperature"
+    icon: "mdi:water-thermometer"
+    signed: true
+    native_unit_of_measurement: "°C"
+    device_class: "temperature"
+    state_class: "measurement"
+    update_frequency: "medium"
+  oven_temperature:
+    register: 10244
+    name: "Oven temperature"
+    icon: "mdi:stove"
+    signed: true
+    native_unit_of_measurement: "°C"
+    device_class: "temperature"
+    state_class: "measurement"
+    update_frequency: "medium"
+  # Core temperature measured at the top of the stone assembly.
+  core_temperature:
+    register: 10245
+    name: "Core temperature"
+    entity_registry_enabled_default: true
+    update_frequency: "medium"
+    signed: true
+    native_unit_of_measurement: "°C"
+    device_class: "temperature"
+    state_class: "measurement"
+    suggested_display_precision: 0
+  draft:
+    register: 10246
+    name: "Flue draft"
+    icon: "mdi:weather-windy"
+    signed: true
+    native_unit_of_measurement: "Pa"
+    state_class: "measurement"
+    entity_registry_enabled_default: true
+    update_frequency: "fast"
+  # Lambda probe oxygen reading.
+  flue_oxygen:
+    register: 10247
+    name: "Flue oxygen"
+    icon: "mdi:molecule"
+    signed: true
+    scale: 0.1
+    native_unit_of_measurement: "%"
+    state_class: "measurement"
+    update_frequency: "medium"
+  overheating_event_count:
+    register: 11016
+    name: "Overheating count"
+    icon: "mdi:counter"
+    signed: false
+    state_class: "total_increasing"
+  # Total time spent in overheating, accumulated across events.
+  cumulative_overheating_duration:
+    register: 11017
+    name: "Time spent overheating"
+    icon: "mdi:timer-outline"
+    signed: false
+    device_class: "duration"
+    native_unit_of_measurement: "min"
+  # Controller and system faults.
+  control_error:
+    register: 10500
+    name: "Controller fault"
+    <<: *fault_sensor
+    bitmask_map: "@controller_faults"
+  # Motor faults.
+  motor_error:
+    register: 10499
+    name: "Motor fault"
+    <<: *fault_sensor
+  # Sensor open-circuit and short-circuit faults.
+  sensor_error:
+    register: 10498
+    name: "Sensor fault"
+    <<: *fault_sensor
+
+config:
+  # Manual air-intake position, 0–100%.
+  manual_air_intake:
+    register: 11265
+    name: "Manual air position"
+    icon: "mdi:valve"
+    native_unit_of_measurement: "%"
+    platform: "number"
+    behavior: air_control
+    validate: {min: 0, max: 100}
+    entity_registry_enabled_default: true
+    installer_only: false
+  # Automatic air-intake control.
+  automatic_air_intake:
+    register: "@manual_air_intake"
+    name: "Automatic air control"
+    icon: "mdi:cog-sync-outline"
+    platform: "switch"
+    behavior: air_control
+    entity_registry_enabled_default: true
+    installer_only: false
+  # Clears the controller's recorded event counts and peak temperature.
+  reset_event_records:
+    register: "@status"
+    name: "Reset event records"
+    icon: "mdi:history"
+    platform: "button"
+    commands: [{register: 11022, value: 1}]
+  # Restarts the service countdown if the controller permits it.
+  reset_service_timer:
+    name: "Reset service timer"
+    icon: "mdi:timer-refresh-outline"
+    platform: "button"
+    validate: {min: 1}
+    poll_dependencies: [status]
+  # Temporarily tests one motor or a channel configured as an output.
+  actuator_test:
+    register: "@status"
+    name: "Actuator test"
+    icon: "mdi:cog-play-outline"
+    platform: "select"
+    validate: {min: *standby_status, max: *standby_status}  # Only show Off in standby.
+    value_map:
+      0: "Off"
+      1: "Motor 1"
+      2: "Motor 2"
+      3: "Motor 3"
+      5: "Output 5"
+      6: "Output 6"
+    write_command: 11268
+    action: actuator_test
+  controller_language:
+    register: 10753
+    name: "Controller language"
+    icon: "mdi:translate"
+    platform: "select"
+    installer_only: false
+  analog_output_frequency_divider:
+    name: "0–10 V output frequency divider"
+    validate: {min: 1, max: 600}
+  burning_to_burnout_delay:
+    name: "Burning-to-burnout delay"
+    <<: *controller_timing_seconds
+  burnout_timeout:
+    name: "Burnout timeout"
+    <<: *controller_timing_seconds
+  burnout_transition_delay:
+    name: "Burnout transition delay"
+    <<: *controller_timing_seconds
+  check_fire_timeout:
+    name: "Check-fire timeout"
+    <<: *controller_timing_seconds
+  check_fire_transition_delay:
+    name: "Check-fire transition delay"
+    <<: *controller_timing_seconds
+  core_temperature_input_channel:
+    name: "Core temperature input channel"
+    value_map: *channels
+  external_temperature_1_input_channel:
+    name: "External temperature 1 input channel"
+    value_map: *channels
+  external_temperature_2_input_channel:
+    name: "External temperature 2 input channel"
+    value_map: *channels
+  firing_up_timeout:
+    name: "Firing-up timeout"
+    <<: *controller_timing_seconds
+  firing_up_transition_delay:
+    name: "Firing-up transition delay"
+    <<: *controller_timing_seconds
+  flue_temperature_input_channel:
+    name: "Flue temperature input channel"
+    value_map: *channels
+  input_1_type:
+    name: "Input 1 type"
+    value_map: *input_configuration
+  input_2_type:
+    name: "Input 2 type"
+    value_map: *input_configuration
+  input_3_type:
+    name: "Input 3 type"
+    value_map: *input_configuration
+  input_4_type:
+    name: "Input 4 type"
+    value_map: *input_configuration
+  io_5_mode:
+    name: "I/O 5 mode"
+    value_map: *input_configuration
+  io_6_mode:
+    name: "I/O 6 mode"
+    value_map: *input_configuration
+  low_fire_timeout:
+    name: "Low-fire timeout"
+    <<: *controller_timing_seconds
+  low_fire_transition_delay:
+    name: "Low-fire transition delay"
+    <<: *controller_timing_seconds
+  maximum_room_temperature_setpoint:
+    name: "Maximum room temperature setpoint"
+    scale: 0.1
+    native_unit_of_measurement: "°C"
+  minimum_room_temperature_setpoint:
+    name: "Minimum room temperature setpoint"
+    scale: 0.1
+    native_unit_of_measurement: "°C"
+  minimum_time_in_burning:
+    name: "Minimum time in Burning"
+    <<: *controller_timing_seconds
+  minimum_time_in_off:
+    name: "Minimum time in Off"
+    <<: *controller_timing_seconds
+  overheating_activation_delay:
+    name: "Overheating activation delay"
+    <<: *controller_timing_seconds
+  room_temperature_input_channel:
+    name: "Room temperature input channel"
+    value_map: *channels
+  shut_down_transition_delay:
+    name: "Shut-down transition delay"
+    <<: *controller_timing_seconds
+  # Shared installer settings whose register addresses vary by model.
+  door_open_response_delay:
+    register: 5126
+    name: "Door-open response delay"
+    <<: *controller_timing_seconds
+  door_close_hold_time:
+    register: 5127
+    name: "Door-close hold time"
+    <<: *controller_timing_seconds
+  resume_phase_after_door_open_off:
+    register: 5128
+    name: "Resume phase after door open (Off)"
+    value_map: *combustion_phase
+  resume_phase_after_door_open_firing_up:
+    register: 5129
+    name: "Resume phase after door open (Firing up)"
+    value_map: *combustion_phase
+  resume_phase_after_door_open_check_fire:
+    register: 5130
+    name: "Resume phase after door open (Check fire)"
+    value_map: *combustion_phase
+  resume_phase_after_door_open_burning:
+    register: 5131
+    name: "Resume phase after door open (Burning)"
+    value_map: *combustion_phase
+  resume_phase_after_door_open_burnout:
+    register: 5132
+    name: "Resume phase after door open (Burnout)"
+    value_map: *combustion_phase
+  resume_phase_after_door_open_low_fire:
+    register: 5133
+    name: "Resume phase after door open (Low fire)"
+    value_map: *combustion_phase
+  resume_phase_after_door_open_shut_down:
+    register: 5134
+    name: "Resume phase after door open (Shut down)"
+    value_map: *combustion_phase
+  primary_air_flap_position_io_fault:
+    register: 5889
+    name: "Primary air flap position (I/O fault)"
+    scale: 0.1
+    native_unit_of_measurement: "%"
+    validate: {max: 1000}
+
+diagnostic:
+  # Readings the controller supports in its display options.
+  available_display_mask:
+    register: 10756
+    name: "Available display options"
+    icon: "mdi:monitor"
+    signed: false
+    bitmask_map: "@display_options"
+  # Readings currently selected in the controller's display options.
+  display_sensor_mask:
+    register: 10755
+    name: "Selected display options"
+    icon: "mdi:format-list-checks"
+    signed: false
+    bitmask_map: "@display_options"
+  # Packed position and mode flag, not an airflow measurement.
+  raw_air_control_setting:
+    register: "@manual_air_intake"
+    name: "Raw air control setting"
+    icon: "mdi:code-braces"
+    signed: false
+  maximum_temperature:
+    register: 11018
+    name: "Peak temperature"
+    icon: "mdi:thermometer-high"
+    native_unit_of_measurement: "°C"
+    device_class: "temperature"
+  # Number of ignition attempts that failed to start the fire.
+  failed_ignition_count:
+    register: 11019
+    name: "Failed ignition count"
+    icon: "mdi:counter"
+    signed: false
+    state_class: "total_increasing"
+  # Temperature measured inside the controller enclosure.
+  board_temperature:
+    register: 10248
+    name: "Controller temperature"
+    scale: 0.1
+    native_unit_of_measurement: "°C"
+    entity_registry_enabled_default: true
+    update_frequency: "medium"
+    device_class: "temperature"
+    state_class: "measurement"
+  supply_voltage:
+    register: 10249
+    name: "Supply voltage"
+    icon: "mdi:flash"
+    <<: *voltage_reading
+  battery_voltage:
+    register: 10250
+    name: "Battery voltage"
+    icon: "mdi:battery-outline"
+    <<: *voltage_reading
+  # Input channel readings; the units depend on the configured input type.
+  input_1_value:
+    register: 10251
+    name: "Input 1 reading"
+    <<: *input_reading_diagnostic
+  input_2_value:
+    register: 10252
+    name: "Input 2 reading"
+    <<: *input_reading_diagnostic
+  input_3_value:
+    register: 10253
+    name: "Input 3 reading"
+    <<: *input_reading_diagnostic
+  input_4_value:
+    register: 10254
+    name: "Input 4 reading"
+    <<: *input_reading_diagnostic
+  input_5_value:
+    register: 10255
+    name: "Input 5 reading"
+    <<: *input_reading_diagnostic
+  input_6_value:
+    register: 10256
+    name: "Input 6 reading"
+    <<: *input_reading_diagnostic
+  # Motor position diagnostics.
+  motor_1_position:
+    register: 10257
+    name: "Motor 1 position"
+    <<: *motor_position
+  motor_2_position:
+    register: 10258
+    name: "Motor 2 position"
+    <<: *motor_position
+  motor_3_position:
+    register: 10259
+    name: "Motor 3 position"
+    <<: *motor_position
+  # Output diagnostics for channels 5 and 6.
+  output_5_level:
+    register: 10260
+    name: "Output 5 level"
+    <<: *output_level
+  output_6_level:
+    register: 10261
+    name: "Output 6 level"
+    <<: *output_level
+  # Input and I/O modes reported by the controller.
+  input_1_configuration:
+    register: 11010
+    name: "Active input 1 type"
+    <<: *active_input_type
+  input_2_configuration:
+    register: 11011
+    name: "Active input 2 type"
+    <<: *active_input_type
+  input_3_configuration:
+    register: 11012
+    name: "Active input 3 type"
+    <<: *active_input_type
+  input_4_configuration:
+    register: 11013
+    name: "Active input 4 type"
+    <<: *active_input_type
+  input_5_configuration:
+    register: 11014
+    name: "Active I/O 5 mode"
+    <<: *active_input_type
+  input_6_configuration:
+    register: 11015
+    name: "Active I/O 6 mode"
+    <<: *active_input_type
