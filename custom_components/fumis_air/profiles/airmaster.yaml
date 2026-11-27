@@ -1,0 +1,1224 @@
+_maps:
+  enabled: &enabled
+    0: "disabled"
+    1: "enabled"
+  power_levels: &power_levels
+    1: "power_level_1"
+    2: "power_level_2"
+    3: "power_level_3"
+    4: "power_level_4"
+    5: "power_level_5"
+  position_percentage: &position_percentage
+    scale: 0.1
+    native_unit_of_measurement: "%"
+    validate: {max: 1000}
+  motor_end_stop_offset: &motor_end_stop_offset
+    <<: *position_percentage
+    validate: {min: -1000, max: 1000}
+  flue_temperature_setting: &flue_temperature_setting
+    native_unit_of_measurement: "°C"
+    validate: {max: 1000}
+  flue_temperature_rise: &flue_temperature_rise
+    native_unit_of_measurement: "°C/min"
+    validate: {max: 100}
+  oxygen_percentage: &oxygen_percentage
+    scale: 0.1
+    native_unit_of_measurement: "%"
+    validate: {max: 210}
+
+protocol:
+  air_control:
+    minimum_position: 0
+    preserve_position_when_automatic: false
+  power_level_count_shift: 8
+  maintenance:
+    temperature_entities: [flue_gas_temperature]
+
+primary:
+  # Stored averages for each burn slot.
+  burn_history_1:
+    attributes:
+      - {register: 11531, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11541, key: average_water_temperature_c, signed: true}
+      - {register: 11551, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11561, key: average_core_temperature_c, signed: true}
+      - {register: 11571, key: average_flue_draft_pa, signed: true}
+      - {register: 11581, key: average_flue_oxygen_percent, scale: 0.1}
+  burn_history_2:
+    attributes:
+      - {register: 11532, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11542, key: average_water_temperature_c, signed: true}
+      - {register: 11552, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11562, key: average_core_temperature_c, signed: true}
+      - {register: 11572, key: average_flue_draft_pa, signed: true}
+      - {register: 11582, key: average_flue_oxygen_percent, scale: 0.1}
+  burn_history_3:
+    attributes:
+      - {register: 11533, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11543, key: average_water_temperature_c, signed: true}
+      - {register: 11553, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11563, key: average_core_temperature_c, signed: true}
+      - {register: 11573, key: average_flue_draft_pa, signed: true}
+      - {register: 11583, key: average_flue_oxygen_percent, scale: 0.1}
+  burn_history_4:
+    attributes:
+      - {register: 11534, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11544, key: average_water_temperature_c, signed: true}
+      - {register: 11554, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11564, key: average_core_temperature_c, signed: true}
+      - {register: 11574, key: average_flue_draft_pa, signed: true}
+      - {register: 11584, key: average_flue_oxygen_percent, scale: 0.1}
+  burn_history_5:
+    attributes:
+      - {register: 11535, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11545, key: average_water_temperature_c, signed: true}
+      - {register: 11555, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11565, key: average_core_temperature_c, signed: true}
+      - {register: 11575, key: average_flue_draft_pa, signed: true}
+      - {register: 11585, key: average_flue_oxygen_percent, scale: 0.1}
+  burn_history_6:
+    attributes:
+      - {register: 11536, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11546, key: average_water_temperature_c, signed: true}
+      - {register: 11556, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11566, key: average_core_temperature_c, signed: true}
+      - {register: 11576, key: average_flue_draft_pa, signed: true}
+      - {register: 11586, key: average_flue_oxygen_percent, scale: 0.1}
+  burn_history_7:
+    attributes:
+      - {register: 11537, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11547, key: average_water_temperature_c, signed: true}
+      - {register: 11557, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11567, key: average_core_temperature_c, signed: true}
+      - {register: 11577, key: average_flue_draft_pa, signed: true}
+      - {register: 11587, key: average_flue_oxygen_percent, scale: 0.1}
+  burn_history_8:
+    attributes:
+      - {register: 11538, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11548, key: average_water_temperature_c, signed: true}
+      - {register: 11558, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11568, key: average_core_temperature_c, signed: true}
+      - {register: 11578, key: average_flue_draft_pa, signed: true}
+      - {register: 11588, key: average_flue_oxygen_percent, scale: 0.1}
+  burn_history_9:
+    attributes:
+      - {register: 11539, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11549, key: average_water_temperature_c, signed: true}
+      - {register: 11559, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11569, key: average_core_temperature_c, signed: true}
+      - {register: 11579, key: average_flue_draft_pa, signed: true}
+      - {register: 11589, key: average_flue_oxygen_percent, scale: 0.1}
+  burn_history_10:
+    attributes:
+      - {register: 11540, key: average_room_temperature_c, signed: true, scale: 0.1}
+      - {register: 11550, key: average_water_temperature_c, signed: true}
+      - {register: 11560, key: average_flue_gas_temperature_c, signed: true}
+      - {register: 11570, key: average_core_temperature_c, signed: true}
+      - {register: 11580, key: average_flue_draft_pa, signed: true}
+      - {register: 11590, key: average_flue_oxygen_percent, scale: 0.1}
+  # Fumis AIR operating status codes, including door-open status.
+  status:
+    value_map:
+      0: "standby"
+      1: "firing_up"
+      2: "burning"
+      3: "refill"
+      4: "cooling"
+      5: "door_open"
+      6: "overheating"
+      7: "safe_mode"
+  # Flue-gas temperature.
+  flue_gas_temperature:
+    register: 10243
+    signed: true
+    native_unit_of_measurement: "°C"
+    update_frequency: "fast"
+    device_class: "temperature"
+    state_class: "measurement"
+    suggested_display_precision: 0
+  # Flue oxygen from the lambda probe, reported as an unsigned value.
+  flue_oxygen:
+    signed: false
+  # Fumis AIR motor fault flags.
+  motor_error:
+    bitmask_map:
+      0x0001: "Motor 1 error"
+      0x0002: "Motor 2 error"
+      0x0004: "Motor 3 error"
+  # Connected-input open-circuit and short-circuit faults.
+  sensor_error:
+    bitmask_map:
+      0x0001: "Input 1 sensor open"
+      0x0002: "Input 2 sensor open"
+      0x0004: "Input 3 sensor open"
+      0x0008: "Input 4 sensor open"
+      0x0010: "Input 5 sensor open"
+      0x0020: "Input 6 sensor open"
+      0x0040: "Input 7 sensor open"
+      0x0100: "Input 1 sensor short"
+      0x0200: "Input 2 sensor short"
+      0x0400: "Input 3 sensor short"
+      0x0800: "Input 4 sensor short"
+      0x1000: "Input 5 sensor short"
+      0x2000: "Input 6 sensor short"
+      0x4000: "Input 7 sensor short"
+
+  # Remaining hours before service is due.
+  service_time_remaining:
+    register: 11020
+    device_class: "duration"
+    native_unit_of_measurement: "h"
+
+config:
+  reset_service_timer:
+    register: "@service_countdown_reset_value"
+    validate: {min: 1, max: 65534}
+    commands:
+      - {register: "@service_time_remaining", value: current}
+      - {register: 11022, value: 2}
+  # Changes the language shown by the controller.
+  controller_language:
+    value_map:
+      0: "english"
+      1: "slovenian"
+      2: "german"
+      3: "italian"
+      4: "french"
+      5: "spanish"
+      6: "portuguese"
+      7: "danish"
+      8: "dutch"
+      9: "finnish"
+      10: "swedish"
+  # Chooses fixed power or temperature adjustment.
+  heat_control_mode:
+    register: 11266
+    platform: "select"
+    installer_only: false
+    value_mask: 16
+    value_map:
+      0: "fixed_power"
+      16: "temperature_adjustment"
+    write_command: 11267
+    poll_dependencies: [room_temperature_input_channel]
+  # Selects the power level in fixed-power mode.
+  power_level:
+    register: 7689
+    platform: "select"
+    installer_only: false
+    value_mask: 255
+    validate: &power_level_limits {min: 1, max: 5}
+    value_map: *power_levels
+    write_command: 11267
+    poll_dependencies: [heat_control_mode]
+  # Sets the room-temperature target in temperature-adjustment mode.
+  room_temperature_target:
+    register: 7691
+    platform: "number"
+    behavior: room_temperature
+    installer_only: false
+    scale: 0.1
+    native_unit_of_measurement: "°C"
+    validate: &room_temperature_limits {min: 0, max: 1000}
+    poll_dependencies: [minimum_room_temperature_setpoint, maximum_room_temperature_setpoint, room_temperature_input_channel, heat_control_mode]
+  # Off: flap positions and auxiliary output setpoints.
+  primary_air_flap_position_off:
+    register: 1
+    <<: *position_percentage
+  secondary_air_flap_position_off:
+    register: 2
+    <<: *position_percentage
+  tertiary_air_flap_position_off:
+    register: 3
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_off:
+    register: 4
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_off:
+    register: 5
+    <<: *position_percentage
+  # Flue-temperature trigger for Off to Firing up.
+  firing_up_temperature_threshold:
+    register: 6
+    <<: *flue_temperature_setting
+  # Flue-temperature rise trigger for Off to Firing up.
+  firing_up_temperature_rise_threshold:
+    register: 7
+    <<: *flue_temperature_rise
+  # Minimum time the controller remains Off.
+  minimum_time_in_off:
+    register: 8
+  # Firing up: flap positions and auxiliary output setpoints.
+  primary_air_flap_position_firing_up:
+    register: 257
+    <<: *position_percentage
+  secondary_air_flap_position_firing_up:
+    register: 258
+    <<: *position_percentage
+  tertiary_air_flap_position_firing_up:
+    register: 259
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_firing_up:
+    register: 260
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_firing_up:
+    register: 261
+    <<: *position_percentage
+  # Flue-temperature trigger for Firing up to Check fire.
+  check_fire_temperature_threshold:
+    register: 262
+    <<: *flue_temperature_setting
+  # Flue-temperature rise trigger for Firing up to Check fire.
+  check_fire_temperature_rise_threshold:
+    register: 263
+    <<: *flue_temperature_rise
+  # Oxygen trigger for Firing up to Check fire.
+  check_fire_oxygen_threshold:
+    register: 264
+    <<: *oxygen_percentage
+  # Delay before changing to Check fire after its conditions are met.
+  firing_up_transition_delay:
+    register: 265
+  # Maximum time allowed in Firing up before shutdown.
+  firing_up_timeout:
+    register: 266
+  # Check fire: flap positions and auxiliary output setpoints.
+  primary_air_flap_position_check_fire:
+    register: 513
+    <<: *position_percentage
+  secondary_air_flap_position_check_fire:
+    register: 514
+    <<: *position_percentage
+  tertiary_air_flap_position_check_fire:
+    register: 515
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_check_fire:
+    register: 516
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_check_fire:
+    register: 517
+    <<: *position_percentage
+  # Flue-temperature thresholds for Check fire to Burning, by power level.
+  burning_entry_temperature_threshold_power_1:
+    register: 518
+    <<: *flue_temperature_setting
+  burning_entry_temperature_threshold_power_2:
+    register: 519
+    <<: *flue_temperature_setting
+  burning_entry_temperature_threshold_power_3:
+    register: 520
+    <<: *flue_temperature_setting
+  burning_entry_temperature_threshold_power_4:
+    register: 521
+    <<: *flue_temperature_setting
+  burning_entry_temperature_threshold_power_5:
+    register: 522
+    <<: *flue_temperature_setting
+  # Flue-temperature rise trigger for Check fire to Burning.
+  burning_temperature_rise_threshold:
+    register: 523
+    <<: *flue_temperature_rise
+  # Oxygen thresholds for Check fire to Burning, by power level.
+  burning_power_1_oxygen_threshold:
+    register: 524
+    <<: *oxygen_percentage
+  burning_power_2_oxygen_threshold:
+    register: 525
+    <<: *oxygen_percentage
+  burning_power_3_oxygen_threshold:
+    register: 526
+    <<: *oxygen_percentage
+  burning_power_4_oxygen_threshold:
+    register: 527
+    <<: *oxygen_percentage
+  burning_power_5_oxygen_threshold:
+    register: 528
+    <<: *oxygen_percentage
+  # Delay before changing from Check fire to Burning.
+  check_fire_transition_delay:
+    register: 529
+  # Maximum time allowed in Check fire before shutdown.
+  check_fire_timeout:
+    register: 530
+  # Flue-gas temperature targets during Burning, by power level.
+  flue_temperature_target_burning_power_1:
+    register: 769
+    <<: *flue_temperature_setting
+  flue_temperature_target_burning_power_2:
+    register: 770
+    <<: *flue_temperature_setting
+  flue_temperature_target_burning_power_3:
+    register: 771
+    <<: *flue_temperature_setting
+  flue_temperature_target_burning_power_4:
+    register: 772
+    <<: *flue_temperature_setting
+  flue_temperature_target_burning_power_5:
+    register: 773
+    <<: *flue_temperature_setting
+  # Flue-temperature thresholds for Burning to Burnout, by power level.
+  burnout_entry_temperature_threshold_power_1:
+    register: 774
+    <<: *flue_temperature_setting
+  burnout_entry_temperature_threshold_power_2:
+    register: 775
+    <<: *flue_temperature_setting
+  burnout_entry_temperature_threshold_power_3:
+    register: 776
+    <<: *flue_temperature_setting
+  burnout_entry_temperature_threshold_power_4:
+    register: 777
+    <<: *flue_temperature_setting
+  burnout_entry_temperature_threshold_power_5:
+    register: 778
+    <<: *flue_temperature_setting
+  # Oxygen targets during Burning, by power level.
+  oxygen_target_burning_power_1:
+    register: 779
+    <<: *oxygen_percentage
+  oxygen_target_burning_power_2:
+    register: 780
+    <<: *oxygen_percentage
+  oxygen_target_burning_power_3:
+    register: 781
+    <<: *oxygen_percentage
+  oxygen_target_burning_power_4:
+    register: 782
+    <<: *oxygen_percentage
+  oxygen_target_burning_power_5:
+    register: 783
+    <<: *oxygen_percentage
+  # Oxygen thresholds for Burning to Burnout, by power level.
+  burnout_oxygen_threshold_power_1:
+    register: 784
+    <<: *oxygen_percentage
+  burnout_oxygen_threshold_power_2:
+    register: 785
+    <<: *oxygen_percentage
+  burnout_oxygen_threshold_power_3:
+    register: 786
+    <<: *oxygen_percentage
+  burnout_oxygen_threshold_power_4:
+    register: 787
+    <<: *oxygen_percentage
+  burnout_oxygen_threshold_power_5:
+    register: 788
+    <<: *oxygen_percentage
+  # Minimum dwell time in Burning before a phase change.
+  minimum_time_in_burning:
+    register: 789
+  # Delay before changing to Burnout after its conditions are met.
+  burning_to_burnout_delay:
+    register: 790
+  # Burning: flap positions and auxiliary output setpoints by power level.
+  primary_air_flap_position_burning_power_1:
+    register: 791
+    <<: *position_percentage
+  primary_air_flap_position_burning_power_2:
+    register: 792
+    <<: *position_percentage
+  primary_air_flap_position_burning_power_3:
+    register: 793
+    <<: *position_percentage
+  primary_air_flap_position_burning_power_4:
+    register: 794
+    <<: *position_percentage
+  primary_air_flap_position_burning_power_5:
+    register: 795
+    <<: *position_percentage
+  secondary_air_flap_position_burning_power_1:
+    register: 796
+    <<: *position_percentage
+  secondary_air_flap_position_burning_power_2:
+    register: 797
+    <<: *position_percentage
+  secondary_air_flap_position_burning_power_3:
+    register: 798
+    <<: *position_percentage
+  secondary_air_flap_position_burning_power_4:
+    register: 799
+    <<: *position_percentage
+  secondary_air_flap_position_burning_power_5:
+    register: 800
+    <<: *position_percentage
+  tertiary_air_flap_position_burning_power_1:
+    register: 801
+    <<: *position_percentage
+  tertiary_air_flap_position_burning_power_2:
+    register: 802
+    <<: *position_percentage
+  tertiary_air_flap_position_burning_power_3:
+    register: 803
+    <<: *position_percentage
+  tertiary_air_flap_position_burning_power_4:
+    register: 804
+    <<: *position_percentage
+  tertiary_air_flap_position_burning_power_5:
+    register: 805
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burning_power_1:
+    register: 806
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burning_power_2:
+    register: 807
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burning_power_3:
+    register: 808
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burning_power_4:
+    register: 809
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burning_power_5:
+    register: 810
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burning_power_1:
+    register: 811
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burning_power_2:
+    register: 812
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burning_power_3:
+    register: 813
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burning_power_4:
+    register: 814
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burning_power_5:
+    register: 815
+    <<: *position_percentage
+  # Burning: flap position limits by power level.
+  minimum_primary_flap_position_burning_power_1:
+    register: 816
+    <<: *position_percentage
+  minimum_primary_flap_position_burning_power_2:
+    register: 817
+    <<: *position_percentage
+  minimum_primary_flap_position_burning_power_3:
+    register: 818
+    <<: *position_percentage
+  minimum_primary_flap_position_burning_power_4:
+    register: 819
+    <<: *position_percentage
+  minimum_primary_flap_position_burning_power_5:
+    register: 820
+    <<: *position_percentage
+  minimum_secondary_flap_position_burning_power_1:
+    register: 821
+    <<: *position_percentage
+  minimum_secondary_flap_position_burning_power_2:
+    register: 822
+    <<: *position_percentage
+  minimum_secondary_flap_position_burning_power_3:
+    register: 823
+    <<: *position_percentage
+  minimum_secondary_flap_position_burning_power_4:
+    register: 824
+    <<: *position_percentage
+  minimum_secondary_flap_position_burning_power_5:
+    register: 825
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burning_power_1:
+    register: 826
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burning_power_2:
+    register: 827
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burning_power_3:
+    register: 828
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burning_power_4:
+    register: 829
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burning_power_5:
+    register: 830
+    <<: *position_percentage
+  maximum_primary_flap_position_burning_power_1:
+    register: 831
+    <<: *position_percentage
+  maximum_primary_flap_position_burning_power_2:
+    register: 832
+    <<: *position_percentage
+  maximum_primary_flap_position_burning_power_3:
+    register: 833
+    <<: *position_percentage
+  maximum_primary_flap_position_burning_power_4:
+    register: 834
+    <<: *position_percentage
+  maximum_primary_flap_position_burning_power_5:
+    register: 835
+    <<: *position_percentage
+  maximum_secondary_flap_position_burning_power_1:
+    register: 836
+    <<: *position_percentage
+  maximum_secondary_flap_position_burning_power_2:
+    register: 837
+    <<: *position_percentage
+  maximum_secondary_flap_position_burning_power_3:
+    register: 838
+    <<: *position_percentage
+  maximum_secondary_flap_position_burning_power_4:
+    register: 839
+    <<: *position_percentage
+  maximum_secondary_flap_position_burning_power_5:
+    register: 840
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burning_power_1:
+    register: 841
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burning_power_2:
+    register: 842
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burning_power_3:
+    register: 843
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burning_power_4:
+    register: 844
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burning_power_5:
+    register: 845
+    <<: *position_percentage
+  # Temperature response gain for the primary flap during Burning.
+  primary_flap_temperature_gain_burning:
+    register: 846
+    validate: &flap_gain_limits {min: -128, max: 128}
+  # Temperature response gain for the secondary flap during Burning.
+  secondary_flap_temperature_gain_burning:
+    register: 847
+    validate: *flap_gain_limits
+  # Temperature response gain for the tertiary flap during Burning.
+  tertiary_flap_temperature_gain_burning:
+    register: 848
+    validate: *flap_gain_limits
+  # Oxygen response gain for the primary flap during Burning.
+  primary_flap_oxygen_gain_burning:
+    register: 849
+    validate: *flap_gain_limits
+  # Oxygen response gain for the secondary flap during Burning.
+  secondary_flap_oxygen_gain_burning:
+    register: 850
+    validate: *flap_gain_limits
+  # Oxygen response gain for the tertiary flap during Burning.
+  tertiary_flap_oxygen_gain_burning:
+    register: 851
+    validate: *flap_gain_limits
+  # Proportional gain for air-control modulation.
+  air_control_proportional_gain:
+    register: 852
+    validate: {max: 100}
+  # Integral gain based on measured oxygen.
+  oxygen_integral_gain:
+    register: 853
+    validate: {max: 100}
+  # Integral gain based on flue-gas temperature.
+  flue_temperature_integral_gain:
+    register: 854
+    validate: {max: 100}
+  # Interval used to update air-control modulation.
+  air_control_update_interval:
+    register: 855
+    scale: 0.1
+    native_unit_of_measurement: "s"
+    validate: {max: 100}
+  # Initial power after Check fire to prevent the flame from being smothered.
+  cold_start_power_level:
+    register: 856
+    validate: {max: 5}
+  # Time to hold cold-start power before applying the selected power.
+  cold_start_hold_time:
+    register: 857
+    native_unit_of_measurement: "s"
+    validate: {max: 10000}
+  # Flue-gas temperature targets during Burnout, by power level.
+  flue_temperature_target_burnout_power_1:
+    register: 1025
+    <<: *flue_temperature_setting
+  flue_temperature_target_burnout_power_2:
+    register: 1026
+    <<: *flue_temperature_setting
+  flue_temperature_target_burnout_power_3:
+    register: 1027
+    <<: *flue_temperature_setting
+  flue_temperature_target_burnout_power_4:
+    register: 1028
+    <<: *flue_temperature_setting
+  flue_temperature_target_burnout_power_5:
+    register: 1029
+    <<: *flue_temperature_setting
+  # Flue-temperature thresholds for Burnout to Burning, by power level.
+  burning_restart_temperature_threshold_power_1:
+    register: 1030
+    <<: *flue_temperature_setting
+  burning_restart_temperature_threshold_power_2:
+    register: 1031
+    <<: *flue_temperature_setting
+  burning_restart_temperature_threshold_power_3:
+    register: 1032
+    <<: *flue_temperature_setting
+  burning_restart_temperature_threshold_power_4:
+    register: 1033
+    <<: *flue_temperature_setting
+  burning_restart_temperature_threshold_power_5:
+    register: 1034
+    <<: *flue_temperature_setting
+  # Flue-temperature thresholds for Burnout to Low fire, by power level.
+  low_fire_temperature_threshold_burnout_power_1:
+    register: 1035
+    <<: *flue_temperature_setting
+  low_fire_temperature_threshold_burnout_power_2:
+    register: 1036
+    <<: *flue_temperature_setting
+  low_fire_temperature_threshold_burnout_power_3:
+    register: 1037
+    <<: *flue_temperature_setting
+  low_fire_temperature_threshold_burnout_power_4:
+    register: 1038
+    <<: *flue_temperature_setting
+  low_fire_temperature_threshold_burnout_power_5:
+    register: 1039
+    <<: *flue_temperature_setting
+  # Oxygen targets during Burnout, by power level.
+  oxygen_target_burnout_power_1:
+    register: 1040
+    <<: *oxygen_percentage
+  oxygen_target_burnout_power_2:
+    register: 1041
+    <<: *oxygen_percentage
+  oxygen_target_burnout_power_3:
+    register: 1042
+    <<: *oxygen_percentage
+  oxygen_target_burnout_power_4:
+    register: 1043
+    <<: *oxygen_percentage
+  oxygen_target_burnout_power_5:
+    register: 1044
+    <<: *oxygen_percentage
+  # Oxygen thresholds for Burnout to Burning, by power level.
+  burning_restart_oxygen_threshold_power_1:
+    register: 1045
+    <<: *oxygen_percentage
+  burning_restart_oxygen_threshold_power_2:
+    register: 1046
+    <<: *oxygen_percentage
+  burning_restart_oxygen_threshold_power_3:
+    register: 1047
+    <<: *oxygen_percentage
+  burning_restart_oxygen_threshold_power_4:
+    register: 1048
+    <<: *oxygen_percentage
+  burning_restart_oxygen_threshold_power_5:
+    register: 1049
+    <<: *oxygen_percentage
+  # Oxygen thresholds for Burnout to Low fire, by power level.
+  low_fire_oxygen_threshold_burnout_power_1:
+    register: 1050
+    <<: *oxygen_percentage
+  low_fire_oxygen_threshold_burnout_power_2:
+    register: 1051
+    <<: *oxygen_percentage
+  low_fire_oxygen_threshold_burnout_power_3:
+    register: 1052
+    <<: *oxygen_percentage
+  low_fire_oxygen_threshold_burnout_power_4:
+    register: 1053
+    <<: *oxygen_percentage
+  low_fire_oxygen_threshold_burnout_power_5:
+    register: 1054
+    <<: *oxygen_percentage
+  # Delay before changing from Burnout to Burning or Low fire.
+  burnout_transition_delay:
+    register: 1055
+  # Maximum time allowed in Burnout before shutdown.
+  burnout_timeout:
+    register: 1056
+  # Burnout: flap positions and auxiliary output setpoints by power level.
+  primary_air_flap_position_burnout_power_1:
+    register: 1057
+    <<: *position_percentage
+  primary_air_flap_position_burnout_power_2:
+    register: 1058
+    <<: *position_percentage
+  primary_air_flap_position_burnout_power_3:
+    register: 1059
+    <<: *position_percentage
+  primary_air_flap_position_burnout_power_4:
+    register: 1060
+    <<: *position_percentage
+  primary_air_flap_position_burnout_power_5:
+    register: 1061
+    <<: *position_percentage
+  secondary_air_flap_position_burnout_power_1:
+    register: 1062
+    <<: *position_percentage
+  secondary_air_flap_position_burnout_power_2:
+    register: 1063
+    <<: *position_percentage
+  secondary_air_flap_position_burnout_power_3:
+    register: 1064
+    <<: *position_percentage
+  secondary_air_flap_position_burnout_power_4:
+    register: 1065
+    <<: *position_percentage
+  secondary_air_flap_position_burnout_power_5:
+    register: 1066
+    <<: *position_percentage
+  tertiary_air_flap_position_burnout_power_1:
+    register: 1067
+    <<: *position_percentage
+  tertiary_air_flap_position_burnout_power_2:
+    register: 1068
+    <<: *position_percentage
+  tertiary_air_flap_position_burnout_power_3:
+    register: 1069
+    <<: *position_percentage
+  tertiary_air_flap_position_burnout_power_4:
+    register: 1070
+    <<: *position_percentage
+  tertiary_air_flap_position_burnout_power_5:
+    register: 1071
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burnout_power_1:
+    register: 1072
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burnout_power_2:
+    register: 1073
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burnout_power_3:
+    register: 1074
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burnout_power_4:
+    register: 1075
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_burnout_power_5:
+    register: 1076
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burnout_power_1:
+    register: 1077
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burnout_power_2:
+    register: 1078
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burnout_power_3:
+    register: 1079
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burnout_power_4:
+    register: 1080
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_burnout_power_5:
+    register: 1081
+    <<: *position_percentage
+  # Burnout: flap position limits by power level.
+  minimum_primary_flap_position_burnout_power_1:
+    register: 1082
+    <<: *position_percentage
+  minimum_primary_flap_position_burnout_power_2:
+    register: 1083
+    <<: *position_percentage
+  minimum_primary_flap_position_burnout_power_3:
+    register: 1084
+    <<: *position_percentage
+  minimum_primary_flap_position_burnout_power_4:
+    register: 1085
+    <<: *position_percentage
+  minimum_primary_flap_position_burnout_power_5:
+    register: 1086
+    <<: *position_percentage
+  minimum_secondary_flap_position_burnout_power_1:
+    register: 1087
+    <<: *position_percentage
+  minimum_secondary_flap_position_burnout_power_2:
+    register: 1088
+    <<: *position_percentage
+  minimum_secondary_flap_position_burnout_power_3:
+    register: 1089
+    <<: *position_percentage
+  minimum_secondary_flap_position_burnout_power_4:
+    register: 1090
+    <<: *position_percentage
+  minimum_secondary_flap_position_burnout_power_5:
+    register: 1091
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burnout_power_1:
+    register: 1092
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burnout_power_2:
+    register: 1093
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burnout_power_3:
+    register: 1094
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burnout_power_4:
+    register: 1095
+    <<: *position_percentage
+  minimum_tertiary_flap_position_burnout_power_5:
+    register: 1096
+    <<: *position_percentage
+  maximum_primary_flap_position_burnout_power_1:
+    register: 1097
+    <<: *position_percentage
+  maximum_primary_flap_position_burnout_power_2:
+    register: 1098
+    <<: *position_percentage
+  maximum_primary_flap_position_burnout_power_3:
+    register: 1099
+    <<: *position_percentage
+  maximum_primary_flap_position_burnout_power_4:
+    register: 1100
+    <<: *position_percentage
+  maximum_primary_flap_position_burnout_power_5:
+    register: 1101
+    <<: *position_percentage
+  maximum_secondary_flap_position_burnout_power_1:
+    register: 1102
+    <<: *position_percentage
+  maximum_secondary_flap_position_burnout_power_2:
+    register: 1103
+    <<: *position_percentage
+  maximum_secondary_flap_position_burnout_power_3:
+    register: 1104
+    <<: *position_percentage
+  maximum_secondary_flap_position_burnout_power_4:
+    register: 1105
+    <<: *position_percentage
+  maximum_secondary_flap_position_burnout_power_5:
+    register: 1106
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burnout_power_1:
+    register: 1107
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burnout_power_2:
+    register: 1108
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burnout_power_3:
+    register: 1109
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burnout_power_4:
+    register: 1110
+    <<: *position_percentage
+  maximum_tertiary_flap_position_burnout_power_5:
+    register: 1111
+    <<: *position_percentage
+  # Temperature response gain for the primary flap during Burnout.
+  primary_flap_temperature_gain_burnout:
+    register: 1112
+    validate: *flap_gain_limits
+  # Temperature response gain for the secondary flap during Burnout.
+  secondary_flap_temperature_gain_burnout:
+    register: 1113
+    validate: *flap_gain_limits
+  # Temperature response gain for the tertiary flap during Burnout.
+  tertiary_flap_temperature_gain_burnout:
+    register: 1114
+    validate: *flap_gain_limits
+  # Oxygen response gain for the primary flap during Burnout.
+  primary_flap_oxygen_gain_burnout:
+    register: 1115
+    validate: *flap_gain_limits
+  # Oxygen response gain for the secondary flap during Burnout.
+  secondary_flap_oxygen_gain_burnout:
+    register: 1116
+    validate: *flap_gain_limits
+  # Oxygen response gain for the tertiary flap during Burnout.
+  tertiary_flap_oxygen_gain_burnout:
+    register: 1117
+    validate: *flap_gain_limits
+  # Low fire: flap positions and auxiliary output setpoints.
+  primary_air_flap_position_low_fire:
+    register: 1281
+    <<: *position_percentage
+  secondary_air_flap_position_low_fire:
+    register: 1282
+    <<: *position_percentage
+  tertiary_air_flap_position_low_fire:
+    register: 1283
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_low_fire:
+    register: 1284
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_low_fire:
+    register: 1285
+    <<: *position_percentage
+  # Flue-temperature thresholds for Low fire to Burning, by power level.
+  burning_restart_temperature_threshold_low_fire_power_1:
+    register: 1286
+    <<: *flue_temperature_setting
+  burning_restart_temperature_threshold_low_fire_power_2:
+    register: 1287
+    <<: *flue_temperature_setting
+  burning_restart_temperature_threshold_low_fire_power_3:
+    register: 1288
+    <<: *flue_temperature_setting
+  burning_restart_temperature_threshold_low_fire_power_4:
+    register: 1289
+    <<: *flue_temperature_setting
+  burning_restart_temperature_threshold_low_fire_power_5:
+    register: 1290
+    <<: *flue_temperature_setting
+  # Flue-temperature rise trigger for Low fire to Burning.
+  burning_restart_temperature_rise_threshold:
+    register: 1291
+    <<: *flue_temperature_rise
+  # Oxygen thresholds for Low fire to Burning, by power level.
+  burning_restart_oxygen_threshold_low_fire_power_1:
+    register: 1292
+    <<: *oxygen_percentage
+  burning_restart_oxygen_threshold_low_fire_power_2:
+    register: 1293
+    <<: *oxygen_percentage
+  burning_restart_oxygen_threshold_low_fire_power_3:
+    register: 1294
+    <<: *oxygen_percentage
+  burning_restart_oxygen_threshold_low_fire_power_4:
+    register: 1295
+    <<: *oxygen_percentage
+  burning_restart_oxygen_threshold_low_fire_power_5:
+    register: 1296
+    <<: *oxygen_percentage
+  # Delay before changing from Low fire to Burning.
+  low_fire_transition_delay:
+    register: 1297
+  # Maximum time allowed in Low fire before shutdown.
+  low_fire_timeout:
+    register: 1298
+  # Configured number of notifications for a low-fire event.
+  notifications_per_low_fire_event:
+    register: 1299
+    validate: {max: 100}
+  # Shut down: flap positions and auxiliary output setpoints.
+  primary_air_flap_position_shut_down:
+    register: 1537
+    <<: *position_percentage
+  secondary_air_flap_position_shut_down:
+    register: 1538
+    <<: *position_percentage
+  tertiary_air_flap_position_shut_down:
+    register: 1539
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_shut_down:
+    register: 1540
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_shut_down:
+    register: 1541
+    <<: *position_percentage
+  # Flue-temperature trigger for Shut down to Low fire.
+  low_fire_temperature_threshold_shut_down:
+    register: 1542
+    <<: *flue_temperature_setting
+  # Flue-temperature trigger for Shut down to Off.
+  off_temperature_threshold_shut_down:
+    register: 1543
+    <<: *flue_temperature_setting
+  # Oxygen trigger for Shut down to Low fire.
+  low_fire_oxygen_threshold_shut_down:
+    register: 1544
+    <<: *oxygen_percentage
+  # Oxygen trigger for Shut down to Off.
+  off_oxygen_threshold_shut_down:
+    register: 1545
+    <<: *oxygen_percentage
+  # Delay before changing from Shut down to Low fire or Off.
+  shut_down_transition_delay:
+    register: 1546
+  # Firebox door open: flap positions and auxiliary output setpoints.
+  primary_air_flap_position_door_open:
+    register: 5121
+    <<: *position_percentage
+  secondary_air_flap_position_door_open:
+    register: 5122
+    <<: *position_percentage
+  tertiary_air_flap_position_door_open:
+    register: 5123
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_door_open:
+    register: 5124
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_door_open:
+    register: 5125
+    <<: *position_percentage
+  # Configured number of notifications for an open-door event.
+  notifications_per_door_open_event:
+    register: 5135
+    validate: {max: 59}
+  # Overheating: flap positions and auxiliary output setpoints.
+  primary_air_flap_position_overheating:
+    register: 5377
+    <<: *position_percentage
+  secondary_air_flap_position_overheating:
+    register: 5378
+    <<: *position_percentage
+  tertiary_air_flap_position_overheating:
+    register: 5379
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_overheating:
+    register: 5380
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_overheating:
+    register: 5381
+    <<: *position_percentage
+  # How far above the flue temperature setpoint overheating is triggered.
+  overheating_trigger_margin:
+    register: 5382
+    <<: *flue_temperature_setting
+    device_class: "temperature_delta"
+  # Minimum time the overheating condition must last before activation.
+  overheating_activation_delay:
+    register: 5383
+  # Power loss: flap positions and auxiliary output setpoints.
+  primary_air_flap_position_power_loss:
+    register: 5633
+    <<: *position_percentage
+  secondary_air_flap_position_power_loss:
+    register: 5634
+    <<: *position_percentage
+  tertiary_air_flap_position_power_loss:
+    register: 5635
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_power_loss:
+    register: 5636
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_power_loss:
+    register: 5637
+    <<: *position_percentage
+  # I/O fault: flap positions and auxiliary output setpoints.
+  secondary_air_flap_position_io_fault:
+    register: 5890
+    <<: *position_percentage
+  tertiary_air_flap_position_io_fault:
+    register: 5891
+    <<: *position_percentage
+  auxiliary_output_1_setpoint_io_fault:
+    register: 5892
+    <<: *position_percentage
+  auxiliary_output_2_setpoint_io_fault:
+    register: 5893
+    <<: *position_percentage
+  # Calibrated travel range for the primary air motor.
+  primary_motor_travel_range:
+    register: 7681
+    <<: *position_percentage
+  # Position correction applied when the primary motor reaches its end stop.
+  primary_motor_end_stop_offset:
+    register: 7682
+    <<: *motor_end_stop_offset
+  # Calibrated travel range for the secondary air motor.
+  secondary_motor_travel_range:
+    register: 7683
+    <<: *position_percentage
+  # Position correction applied when the secondary motor reaches its end stop.
+  secondary_motor_end_stop_offset:
+    register: 7684
+    <<: *motor_end_stop_offset
+  # Calibrated travel range for the tertiary air motor.
+  tertiary_motor_travel_range:
+    register: 7685
+    <<: *position_percentage
+  # Position correction applied when the tertiary motor reaches its end stop.
+  tertiary_motor_end_stop_offset:
+    register: 7686
+    <<: *motor_end_stop_offset
+  # Whether the motors reset their positions when the controller enters Off.
+  reposition_motors_when_off:
+    register: 7687
+    value_map: *enabled
+  # Whether the controller uses the Lambda probe.
+  lambda_probe_enabled:
+    register: 7688
+    value_map: *enabled
+  # Number of power levels configured for Burning.
+  power_level_count:
+    register: 7690
+    validate: {min: 1, max: 5}
+  # Sensor or function configured for board input 1.
+  input_1_type:
+    register: 7692
+  # Sensor or function configured for board input 2.
+  input_2_type:
+    register: 7693
+  # Sensor or function configured for board input 3.
+  input_3_type:
+    register: 7694
+  # Sensor or function configured for board input 4.
+  input_4_type:
+    register: 7695
+  # Function configured for board channel 5, which can also be an output.
+  io_5_mode:
+    register: 7696
+  # Function configured for board channel 6, which can also be an output.
+  io_6_mode:
+    register: 7697
+  # Input channel used for flue-gas temperature.
+  flue_temperature_input_channel:
+    register: 7698
+  # Input channel used for room temperature.
+  room_temperature_input_channel:
+    register: 7699
+  # Input channel used for external temperature 1.
+  external_temperature_1_input_channel:
+    register: 7700
+  # Input channel used for external temperature 2.
+  external_temperature_2_input_channel:
+    register: 7701
+  # Reference draft used to compensate air control.
+  draft_compensation_reference:
+    register: 7703
+    scale: 0.1
+    native_unit_of_measurement: "Pa"
+    validate: {max: 30}
+  # Divider used to set the 0–10 V output PWM frequency.
+  analog_output_frequency_divider:
+    register: 7704
+  # Brightness of the controller's LED display.
+  led_display_brightness:
+    register: 7705
+    validate: {min: 0, max: 3}
+    installer_only: false
+    value_map:
+      0: "minimum"
+      1: "level_1"
+      2: "level_2"
+      3: "maximum"
+  # Time window used to calculate temperature rise.
+  temperature_rise_calculation_window:
+    register: 7706
+    native_unit_of_measurement: "s"
+    validate: {max: 600}
+  # Interval between draft-compensation updates; zero disables it.
+  draft_compensation_update_interval:
+    register: 7707
+    native_unit_of_measurement: "s"
+    validate: {max: 60}
+    zero_means: "off"
+  # Highest allowed room-temperature setpoint.
+  maximum_room_temperature_setpoint:
+    register: 7708
+    validate: {max: 1000}
+  # Lowest allowed room-temperature setpoint.
+  minimum_room_temperature_setpoint:
+    register: 7709
+    validate: {max: 1000}
+  # Input channel used for the heat-storage core temperature.
+  core_temperature_input_channel:
+    register: 7710
+
+diagnostic:
+  # Hours loaded into the service countdown when it is reset.
+  service_countdown_reset_value:
+    register: 11021
+    device_class: "duration"
+    native_unit_of_measurement: "h"
+  # Power level currently selected for combustion; use Power level to change it.
+  active_power_level:
+    register: "@power_level"
+    validate: *power_level_limits
+    value_map: *power_levels
+  # Room-temperature target used by room control; use Room temperature target to change it.
+  active_room_temperature_setpoint:
+    register: "@room_temperature_target"
+    scale: 0.1
+    native_unit_of_measurement: "°C"
+    device_class: "temperature"
+    validate: *room_temperature_limits
+  # Whether continuous flap cycling is active; Home Assistant offers a timed actuator test instead.
+  flap_test_cycle_enabled:
+    register: 7702
+    validate: {min: 0, max: 1}
+    value_map: *enabled

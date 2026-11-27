@@ -1,0 +1,1278 @@
+{
+  "config": {
+    "flow_title": "{name}",
+    "step": {
+      "user": {
+        "title": "Select a fireplace controller",
+        "data": {
+          "address": "Controller"
+        },
+        "data_description": {
+          "address": "Match the Bluetooth address if several controllers are listed."
+        }
+      },
+      "confirm": {
+        "title": "Confirm controller",
+        "description": "Make sure {model} is the exact model on your controller label."
+      },
+      "select_model": {
+        "title": "Select controller model",
+        "description": "Select the exact model on your controller label.",
+        "data": {
+          "model": "Controller model"
+        },
+        "data_description": {
+          "model": "Bluetooth cannot verify the model."
+        }
+      },
+      "reconfigure": {
+        "title": "Change controller model",
+        "description": "Select the exact model on your controller label.",
+        "data": {
+          "model": "Controller model"
+        },
+        "data_description": {
+          "model": "Bluetooth cannot verify the model."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not communicate with the controller. Close its phone app, check that the controller is in Bluetooth range, and try again.",
+      "device_not_found": "That controller is no longer available. Select a controller that is in range.",
+      "invalid_controller_status": "The controller returned a status that this model does not recognize. Check the selected model and try again.",
+      "pairing_required": "Pair the controller on Home Assistant's Bluetooth adapter or configure the ESPHome proxy to answer its passkey request, then try again. See the integration README for pairing instructions."
+    },
+    "abort": {
+      "already_configured": "This controller is already configured.",
+      "no_devices_found": "No nearby connectable supported or unnamed controllers with the required service were found.",
+      "not_supported": "This Bluetooth device is not a supported connectable controller.",
+      "reconfigure_successful": "The controller model was updated."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Advanced controller access",
+        "description": "Only Home Assistant administrators can change this setting.",
+        "data": {
+          "advanced_controller_access": "Advanced controller access"
+        },
+        "data_description": {
+          "advanced_controller_access": "Hidden omits installer entities; View only blocks writes; View and edit allows writes that pass safety checks."
+        }
+      }
+    }
+  },
+  "selector": {
+    "advanced_controller_access": {
+      "options": {
+        "hidden": "Hidden",
+        "view_only": "View only",
+        "view_edit": "View and edit"
+      }
+    }
+  },
+  "issues": {
+    "pairing_required": {
+      "title": "Pair the fireplace controller again",
+      "description": "Home Assistant could not secure the Bluetooth connection. Close the controller's phone app and pair the controller on Home Assistant's Bluetooth adapter, or configure the ESPHome proxy to answer the controller's passkey request. This repair clears after Home Assistant can read the controller again."
+    }
+  },
+  "exceptions": {
+    "actuator_channel_not_output": {
+      "message": "Channel {channel} is not configured as an output (mode {mode})."
+    },
+    "actuator_test_running": {
+      "message": "An actuator test is already running."
+    },
+    "actuator_test_stop_failed": {
+      "message": "Could not stop the actuator test: {error}. Check the controller before use."
+    },
+    "device_fault": {
+      "message": "The controller reported fault code {fault} in register {register}."
+    },
+    "invalid_air_setting": {
+      "message": "The controller reported an invalid air-intake setting ({value})."
+    },
+    "invalid_controller_status": {
+      "message": "The controller returned an unknown status code ({status}). Check the selected model."
+    },
+    "invalid_register_value": {
+      "message": "Register {register} reported an invalid value ({value})."
+    },
+    "maintenance_requires_standby": {
+      "message": "The controller must be in standby with no sensor faults (current status {status}, fault register value {fault})."
+    },
+    "maintenance_temperature_outside_limits": {
+      "message": "The temperature from register {register} is {temperature} °C. This action requires a temperature between {minimum} and {maximum} °C."
+    },
+    "maintenance_temperature_unavailable": {
+      "message": "A valid temperature from register {register} is required for this action."
+    },
+    "newer_config_entry_version": {
+      "message": "This controller entry was saved by a newer version of the integration. Update Fumis AIR and try again."
+    },
+    "number_not_finite": {
+      "message": "Enter a finite number."
+    },
+    "number_out_of_range": {
+      "message": "Enter a value between {minimum} and {maximum}."
+    },
+    "number_step_mismatch": {
+      "message": "Enter a value in increments of {step}."
+    },
+    "option_unavailable": {
+      "message": "The selected option is not currently available on the controller."
+    },
+    "pairing_required": {
+      "message": "Could not pair with the controller: {error}. Pair it on Home Assistant's Bluetooth adapter or configure the ESPHome proxy to answer its passkey request. See the integration README for instructions."
+    },
+    "read_failed": {
+      "message": "Could not read the controller: {error}"
+    },
+    "temperature_limits_unavailable": {
+      "message": "Temperature adjustment or its limits are unavailable."
+    },
+    "temperature_outside_limits": {
+      "message": "The target temperature is outside the limits reported by the controller."
+    },
+    "unsupported_option": {
+      "message": "The option {option} is not supported."
+    },
+    "write_access_disabled": {
+      "message": "Set Advanced controller access to View and edit to change this setting."
+    },
+    "write_failed": {
+      "message": "Could not send the change to the controller: {error}"
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "control_error": {
+        "name": "Controller fault",
+        "state_attributes": {
+          "active_errors": {"name": "Active faults"}
+        }
+      },
+      "motor_error": {
+        "name": "Motor fault",
+        "state_attributes": {
+          "active_errors": {"name": "Active faults"}
+        }
+      },
+      "sensor_error": {
+        "name": "Sensor fault",
+        "state_attributes": {
+          "active_errors": {"name": "Active faults"}
+        }
+      }
+    },
+    "button": {
+      "factory_reset": {"name": "Factory reset controller"},
+      "reset_event_records": {"name": "Reset event records"},
+      "reset_service_timer": {"name": "Reset service timer"}
+    },
+    "number": {
+      "add_wood_advice_heat_charge_threshold": {"name": "Add-wood advice threshold"},
+      "air_control_proportional_gain": {"name": "Air-control proportional gain"},
+      "air_control_update_interval": {"name": "Air-control update interval"},
+      "air_flap_position_burning_fuel_1": {"name": "Air flap position (Burning, fuel 1)"},
+      "air_flap_position_burning_fuel_2": {"name": "Air flap position (Burning, fuel 2)"},
+      "air_flap_position_burning_fuel_3": {"name": "Air flap position (Burning, fuel 3)"},
+      "air_flap_position_burning_fuel_4": {"name": "Air flap position (Burning, fuel 4)"},
+      "air_flap_position_burning_fuel_5": {"name": "Air flap position (Burning, fuel 5)"},
+      "air_flap_position_burnout_fuel_1": {"name": "Air flap position (Burnout, fuel 1)"},
+      "air_flap_position_burnout_fuel_2": {"name": "Air flap position (Burnout, fuel 2)"},
+      "air_flap_position_burnout_fuel_3": {"name": "Air flap position (Burnout, fuel 3)"},
+      "air_flap_position_burnout_fuel_4": {"name": "Air flap position (Burnout, fuel 4)"},
+      "air_flap_position_burnout_fuel_5": {"name": "Air flap position (Burnout, fuel 5)"},
+      "air_flap_position_check_fire_fuel_1": {"name": "Air flap position (Check fire, fuel 1)"},
+      "air_flap_position_check_fire_fuel_2": {"name": "Air flap position (Check fire, fuel 2)"},
+      "air_flap_position_check_fire_fuel_3": {"name": "Air flap position (Check fire, fuel 3)"},
+      "air_flap_position_check_fire_fuel_4": {"name": "Air flap position (Check fire, fuel 4)"},
+      "air_flap_position_check_fire_fuel_5": {"name": "Air flap position (Check fire, fuel 5)"},
+      "air_flap_position_door_open_fuel_1": {"name": "Air flap position (door open, fuel 1)"},
+      "air_flap_position_door_open_fuel_2": {"name": "Air flap position (door open, fuel 2)"},
+      "air_flap_position_door_open_fuel_3": {"name": "Air flap position (door open, fuel 3)"},
+      "air_flap_position_door_open_fuel_4": {"name": "Air flap position (door open, fuel 4)"},
+      "air_flap_position_door_open_fuel_5": {"name": "Air flap position (door open, fuel 5)"},
+      "air_flap_position_firing_up_fuel_1": {"name": "Air flap position (Firing up, fuel 1)"},
+      "air_flap_position_firing_up_fuel_2": {"name": "Air flap position (Firing up, fuel 2)"},
+      "air_flap_position_firing_up_fuel_3": {"name": "Air flap position (Firing up, fuel 3)"},
+      "air_flap_position_firing_up_fuel_4": {"name": "Air flap position (Firing up, fuel 4)"},
+      "air_flap_position_firing_up_fuel_5": {"name": "Air flap position (Firing up, fuel 5)"},
+      "air_flap_position_low_fire_fuel_1": {"name": "Air flap position (Low fire, fuel 1)"},
+      "air_flap_position_low_fire_fuel_2": {"name": "Air flap position (Low fire, fuel 2)"},
+      "air_flap_position_low_fire_fuel_3": {"name": "Air flap position (Low fire, fuel 3)"},
+      "air_flap_position_low_fire_fuel_4": {"name": "Air flap position (Low fire, fuel 4)"},
+      "air_flap_position_low_fire_fuel_5": {"name": "Air flap position (Low fire, fuel 5)"},
+      "air_flap_position_off_fuel_1": {"name": "Air flap position (Off, fuel 1)"},
+      "air_flap_position_off_fuel_2": {"name": "Air flap position (Off, fuel 2)"},
+      "air_flap_position_off_fuel_3": {"name": "Air flap position (Off, fuel 3)"},
+      "air_flap_position_off_fuel_4": {"name": "Air flap position (Off, fuel 4)"},
+      "air_flap_position_off_fuel_5": {"name": "Air flap position (Off, fuel 5)"},
+      "air_flap_position_overheating_fuel_1": {"name": "Air flap position (overheating, fuel 1)"},
+      "air_flap_position_overheating_fuel_2": {"name": "Air flap position (overheating, fuel 2)"},
+      "air_flap_position_overheating_fuel_3": {"name": "Air flap position (overheating, fuel 3)"},
+      "air_flap_position_overheating_fuel_4": {"name": "Air flap position (overheating, fuel 4)"},
+      "air_flap_position_overheating_fuel_5": {"name": "Air flap position (overheating, fuel 5)"},
+      "air_flap_position_room_control_fuel_1": {"name": "Air flap position (room control, fuel 1)"},
+      "air_flap_position_room_control_fuel_2": {"name": "Air flap position (room control, fuel 2)"},
+      "air_flap_position_room_control_fuel_3": {"name": "Air flap position (room control, fuel 3)"},
+      "air_flap_position_room_control_fuel_4": {"name": "Air flap position (room control, fuel 4)"},
+      "air_flap_position_room_control_fuel_5": {"name": "Air flap position (room control, fuel 5)"},
+      "air_flap_position_shut_down_fuel_1": {"name": "Air flap position (Shut down, fuel 1)"},
+      "air_flap_position_shut_down_fuel_2": {"name": "Air flap position (Shut down, fuel 2)"},
+      "air_flap_position_shut_down_fuel_3": {"name": "Air flap position (Shut down, fuel 3)"},
+      "air_flap_position_shut_down_fuel_4": {"name": "Air flap position (Shut down, fuel 4)"},
+      "air_flap_position_shut_down_fuel_5": {"name": "Air flap position (Shut down, fuel 5)"},
+      "analog_output_frequency_divider": {"name": "0–10 V output frequency divider"},
+      "auxiliary_output_1_setpoint_burning_power_1": {"name": "Aux output 1 setpoint (Burning, power 1)"},
+      "auxiliary_output_1_setpoint_burning_power_2": {"name": "Aux output 1 setpoint (Burning, power 2)"},
+      "auxiliary_output_1_setpoint_burning_power_3": {"name": "Aux output 1 setpoint (Burning, power 3)"},
+      "auxiliary_output_1_setpoint_burning_power_4": {"name": "Aux output 1 setpoint (Burning, power 4)"},
+      "auxiliary_output_1_setpoint_burning_power_5": {"name": "Aux output 1 setpoint (Burning, power 5)"},
+      "auxiliary_output_1_setpoint_burnout_power_1": {"name": "Aux output 1 setpoint (Burnout, power 1)"},
+      "auxiliary_output_1_setpoint_burnout_power_2": {"name": "Aux output 1 setpoint (Burnout, power 2)"},
+      "auxiliary_output_1_setpoint_burnout_power_3": {"name": "Aux output 1 setpoint (Burnout, power 3)"},
+      "auxiliary_output_1_setpoint_burnout_power_4": {"name": "Aux output 1 setpoint (Burnout, power 4)"},
+      "auxiliary_output_1_setpoint_burnout_power_5": {"name": "Aux output 1 setpoint (Burnout, power 5)"},
+      "auxiliary_output_1_setpoint_check_fire": {"name": "Aux output 1 setpoint (Check fire)"},
+      "auxiliary_output_1_setpoint_door_open": {"name": "Aux output 1 setpoint (door open)"},
+      "auxiliary_output_1_setpoint_firing_up": {"name": "Aux output 1 setpoint (Firing up)"},
+      "auxiliary_output_1_setpoint_io_fault": {"name": "Aux output 1 setpoint (I/O fault)"},
+      "auxiliary_output_1_setpoint_low_fire": {"name": "Aux output 1 setpoint (Low fire)"},
+      "auxiliary_output_1_setpoint_off": {"name": "Aux output 1 setpoint (Off)"},
+      "auxiliary_output_1_setpoint_overheating": {"name": "Aux output 1 setpoint (overheating)"},
+      "auxiliary_output_1_setpoint_power_loss": {"name": "Aux output 1 setpoint (power loss)"},
+      "auxiliary_output_1_setpoint_shut_down": {"name": "Aux output 1 setpoint (Shut down)"},
+      "auxiliary_output_2_setpoint_burning_power_1": {"name": "Aux output 2 setpoint (Burning, power 1)"},
+      "auxiliary_output_2_setpoint_burning_power_2": {"name": "Aux output 2 setpoint (Burning, power 2)"},
+      "auxiliary_output_2_setpoint_burning_power_3": {"name": "Aux output 2 setpoint (Burning, power 3)"},
+      "auxiliary_output_2_setpoint_burning_power_4": {"name": "Aux output 2 setpoint (Burning, power 4)"},
+      "auxiliary_output_2_setpoint_burning_power_5": {"name": "Aux output 2 setpoint (Burning, power 5)"},
+      "auxiliary_output_2_setpoint_burnout_power_1": {"name": "Aux output 2 setpoint (Burnout, power 1)"},
+      "auxiliary_output_2_setpoint_burnout_power_2": {"name": "Aux output 2 setpoint (Burnout, power 2)"},
+      "auxiliary_output_2_setpoint_burnout_power_3": {"name": "Aux output 2 setpoint (Burnout, power 3)"},
+      "auxiliary_output_2_setpoint_burnout_power_4": {"name": "Aux output 2 setpoint (Burnout, power 4)"},
+      "auxiliary_output_2_setpoint_burnout_power_5": {"name": "Aux output 2 setpoint (Burnout, power 5)"},
+      "auxiliary_output_2_setpoint_check_fire": {"name": "Aux output 2 setpoint (Check fire)"},
+      "auxiliary_output_2_setpoint_door_open": {"name": "Aux output 2 setpoint (door open)"},
+      "auxiliary_output_2_setpoint_firing_up": {"name": "Aux output 2 setpoint (Firing up)"},
+      "auxiliary_output_2_setpoint_io_fault": {"name": "Aux output 2 setpoint (I/O fault)"},
+      "auxiliary_output_2_setpoint_low_fire": {"name": "Aux output 2 setpoint (Low fire)"},
+      "auxiliary_output_2_setpoint_off": {"name": "Aux output 2 setpoint (Off)"},
+      "auxiliary_output_2_setpoint_overheating": {"name": "Aux output 2 setpoint (overheating)"},
+      "auxiliary_output_2_setpoint_power_loss": {"name": "Aux output 2 setpoint (power loss)"},
+      "auxiliary_output_2_setpoint_shut_down": {"name": "Aux output 2 setpoint (Shut down)"},
+      "burning_entry_temperature_threshold_power_1": {"name": "Burning entry temperature (power 1)"},
+      "burning_entry_temperature_threshold_power_2": {"name": "Burning entry temperature (power 2)"},
+      "burning_entry_temperature_threshold_power_3": {"name": "Burning entry temperature (power 3)"},
+      "burning_entry_temperature_threshold_power_4": {"name": "Burning entry temperature (power 4)"},
+      "burning_entry_temperature_threshold_power_5": {"name": "Burning entry temperature (power 5)"},
+      "burning_power_1_oxygen_threshold": {"name": "Burning power 1 oxygen threshold"},
+      "burning_power_2_oxygen_threshold": {"name": "Burning power 2 oxygen threshold"},
+      "burning_power_3_oxygen_threshold": {"name": "Burning power 3 oxygen threshold"},
+      "burning_power_4_oxygen_threshold": {"name": "Burning power 4 oxygen threshold"},
+      "burning_power_5_oxygen_threshold": {"name": "Burning power 5 oxygen threshold"},
+      "burning_restart_oxygen_threshold_low_fire_power_1": {"name": "Burning restart oxygen threshold (Low fire, power 1)"},
+      "burning_restart_oxygen_threshold_low_fire_power_2": {"name": "Burning restart oxygen threshold (Low fire, power 2)"},
+      "burning_restart_oxygen_threshold_low_fire_power_3": {"name": "Burning restart oxygen threshold (Low fire, power 3)"},
+      "burning_restart_oxygen_threshold_low_fire_power_4": {"name": "Burning restart oxygen threshold (Low fire, power 4)"},
+      "burning_restart_oxygen_threshold_low_fire_power_5": {"name": "Burning restart oxygen threshold (Low fire, power 5)"},
+      "burning_restart_oxygen_threshold_power_1": {"name": "Burning restart oxygen threshold (power 1)"},
+      "burning_restart_oxygen_threshold_power_2": {"name": "Burning restart oxygen threshold (power 2)"},
+      "burning_restart_oxygen_threshold_power_3": {"name": "Burning restart oxygen threshold (power 3)"},
+      "burning_restart_oxygen_threshold_power_4": {"name": "Burning restart oxygen threshold (power 4)"},
+      "burning_restart_oxygen_threshold_power_5": {"name": "Burning restart oxygen threshold (power 5)"},
+      "burning_restart_temperature_rise_threshold": {"name": "Burning restart temperature rise"},
+      "burning_restart_temperature_threshold_low_fire_power_1": {"name": "Burning restart temperature (Low fire, power 1)"},
+      "burning_restart_temperature_threshold_low_fire_power_2": {"name": "Burning restart temperature (Low fire, power 2)"},
+      "burning_restart_temperature_threshold_low_fire_power_3": {"name": "Burning restart temperature (Low fire, power 3)"},
+      "burning_restart_temperature_threshold_low_fire_power_4": {"name": "Burning restart temperature (Low fire, power 4)"},
+      "burning_restart_temperature_threshold_low_fire_power_5": {"name": "Burning restart temperature (Low fire, power 5)"},
+      "burning_restart_temperature_threshold_power_1": {"name": "Burning restart temperature (power 1)"},
+      "burning_restart_temperature_threshold_power_2": {"name": "Burning restart temperature (power 2)"},
+      "burning_restart_temperature_threshold_power_3": {"name": "Burning restart temperature (power 3)"},
+      "burning_restart_temperature_threshold_power_4": {"name": "Burning restart temperature (power 4)"},
+      "burning_restart_temperature_threshold_power_5": {"name": "Burning restart temperature (power 5)"},
+      "burning_temperature_rise_threshold": {"name": "Burning temperature rise"},
+      "burning_temperature_threshold_fuel_1": {"name": "Burning temperature (fuel 1)"},
+      "burning_temperature_threshold_fuel_2": {"name": "Burning temperature (fuel 2)"},
+      "burning_temperature_threshold_fuel_3": {"name": "Burning temperature (fuel 3)"},
+      "burning_temperature_threshold_fuel_4": {"name": "Burning temperature (fuel 4)"},
+      "burning_temperature_threshold_fuel_5": {"name": "Burning temperature (fuel 5)"},
+      "burning_to_burnout_delay": {"name": "Burning-to-burnout delay"},
+      "burnout_entry_temperature_threshold_power_1": {"name": "Burnout entry temperature (power 1)"},
+      "burnout_entry_temperature_threshold_power_2": {"name": "Burnout entry temperature (power 2)"},
+      "burnout_entry_temperature_threshold_power_3": {"name": "Burnout entry temperature (power 3)"},
+      "burnout_entry_temperature_threshold_power_4": {"name": "Burnout entry temperature (power 4)"},
+      "burnout_entry_temperature_threshold_power_5": {"name": "Burnout entry temperature (power 5)"},
+      "burnout_oxygen_threshold_power_1": {"name": "Burnout oxygen threshold (power 1)"},
+      "burnout_oxygen_threshold_power_2": {"name": "Burnout oxygen threshold (power 2)"},
+      "burnout_oxygen_threshold_power_3": {"name": "Burnout oxygen threshold (power 3)"},
+      "burnout_oxygen_threshold_power_4": {"name": "Burnout oxygen threshold (power 4)"},
+      "burnout_oxygen_threshold_power_5": {"name": "Burnout oxygen threshold (power 5)"},
+      "burnout_temperature_threshold_fuel_1": {"name": "Burnout temperature (fuel 1)"},
+      "burnout_temperature_threshold_fuel_2": {"name": "Burnout temperature (fuel 2)"},
+      "burnout_temperature_threshold_fuel_3": {"name": "Burnout temperature (fuel 3)"},
+      "burnout_temperature_threshold_fuel_4": {"name": "Burnout temperature (fuel 4)"},
+      "burnout_temperature_threshold_fuel_5": {"name": "Burnout temperature (fuel 5)"},
+      "burnout_timeout": {"name": "Burnout timeout"},
+      "burnout_transition_delay": {"name": "Burnout transition delay"},
+      "check_fire_oxygen_threshold": {"name": "Check-fire oxygen threshold"},
+      "check_fire_temperature_rise_threshold": {"name": "Check-fire temperature rise"},
+      "check_fire_temperature_threshold": {"name": "Check-fire temperature threshold"},
+      "check_fire_temperature_threshold_fuel_1": {"name": "Check-fire temperature (fuel 1)"},
+      "check_fire_temperature_threshold_fuel_2": {"name": "Check-fire temperature (fuel 2)"},
+      "check_fire_temperature_threshold_fuel_3": {"name": "Check-fire temperature (fuel 3)"},
+      "check_fire_temperature_threshold_fuel_4": {"name": "Check-fire temperature (fuel 4)"},
+      "check_fire_temperature_threshold_fuel_5": {"name": "Check-fire temperature (fuel 5)"},
+      "check_fire_timeout": {"name": "Check-fire timeout"},
+      "check_fire_transition_delay": {"name": "Check-fire transition delay"},
+      "cold_start_hold_time": {"name": "Cold-start hold time"},
+      "cold_start_power_level": {"name": "Cold-start power level"},
+      "door_close_hold_time": {"name": "Door-close hold time"},
+      "door_open_response_delay": {"name": "Door-open response delay"},
+      "draft_compensation_reference": {"name": "Draft compensation reference"},
+      "draft_compensation_update_interval": {
+        "name": "Draft compensation update interval",
+        "state_attributes": {
+          "zero_means": {
+            "name": "Zero setting",
+            "state": {
+              "off": "Off"
+            }
+          }
+        }
+      },
+      "firing_up_temperature_rise_threshold": {"name": "Firing-up temperature rise"},
+      "firing_up_temperature_threshold": {"name": "Firing-up temperature threshold"},
+      "firing_up_temperature_threshold_fuel_1": {"name": "Firing-up temperature threshold (fuel 1)"},
+      "firing_up_temperature_threshold_fuel_2": {"name": "Firing-up temperature threshold (fuel 2)"},
+      "firing_up_temperature_threshold_fuel_3": {"name": "Firing-up temperature threshold (fuel 3)"},
+      "firing_up_temperature_threshold_fuel_4": {"name": "Firing-up temperature threshold (fuel 4)"},
+      "firing_up_temperature_threshold_fuel_5": {"name": "Firing-up temperature threshold (fuel 5)"},
+      "firing_up_timeout": {"name": "Firing-up timeout"},
+      "firing_up_transition_delay": {"name": "Firing-up transition delay"},
+      "flue_temperature_integral_gain": {"name": "Flue temperature integral gain"},
+      "flue_temperature_target_burning_power_1": {"name": "Flue temperature target (Burning, power 1)"},
+      "flue_temperature_target_burning_power_2": {"name": "Flue temperature target (Burning, power 2)"},
+      "flue_temperature_target_burning_power_3": {"name": "Flue temperature target (Burning, power 3)"},
+      "flue_temperature_target_burning_power_4": {"name": "Flue temperature target (Burning, power 4)"},
+      "flue_temperature_target_burning_power_5": {"name": "Flue temperature target (Burning, power 5)"},
+      "flue_temperature_target_burnout_power_1": {"name": "Flue temperature target (Burnout, power 1)"},
+      "flue_temperature_target_burnout_power_2": {"name": "Flue temperature target (Burnout, power 2)"},
+      "flue_temperature_target_burnout_power_3": {"name": "Flue temperature target (Burnout, power 3)"},
+      "flue_temperature_target_burnout_power_4": {"name": "Flue temperature target (Burnout, power 4)"},
+      "flue_temperature_target_burnout_power_5": {"name": "Flue temperature target (Burnout, power 5)"},
+      "fuel_profile_count": {"name": "Fuel profile count"},
+      "heat_output_reference": {"name": "Heat output reference"},
+      "low_fire_oxygen_threshold_burnout_power_1": {"name": "Low-fire oxygen threshold (Burnout, power 1)"},
+      "low_fire_oxygen_threshold_burnout_power_2": {"name": "Low-fire oxygen threshold (Burnout, power 2)"},
+      "low_fire_oxygen_threshold_burnout_power_3": {"name": "Low-fire oxygen threshold (Burnout, power 3)"},
+      "low_fire_oxygen_threshold_burnout_power_4": {"name": "Low-fire oxygen threshold (Burnout, power 4)"},
+      "low_fire_oxygen_threshold_burnout_power_5": {"name": "Low-fire oxygen threshold (Burnout, power 5)"},
+      "low_fire_oxygen_threshold_shut_down": {"name": "Low-fire oxygen threshold (Shut down)"},
+      "low_fire_temperature_threshold_burnout_power_1": {"name": "Low-fire temperature (Burnout, power 1)"},
+      "low_fire_temperature_threshold_burnout_power_2": {"name": "Low-fire temperature (Burnout, power 2)"},
+      "low_fire_temperature_threshold_burnout_power_3": {"name": "Low-fire temperature (Burnout, power 3)"},
+      "low_fire_temperature_threshold_burnout_power_4": {"name": "Low-fire temperature (Burnout, power 4)"},
+      "low_fire_temperature_threshold_burnout_power_5": {"name": "Low-fire temperature (Burnout, power 5)"},
+      "low_fire_temperature_threshold_from_burnout_fuel_1": {"name": "Low-fire temperature (from Burnout, fuel 1)"},
+      "low_fire_temperature_threshold_from_burnout_fuel_2": {"name": "Low-fire temperature (from Burnout, fuel 2)"},
+      "low_fire_temperature_threshold_from_burnout_fuel_3": {"name": "Low-fire temperature (from Burnout, fuel 3)"},
+      "low_fire_temperature_threshold_from_burnout_fuel_4": {"name": "Low-fire temperature (from Burnout, fuel 4)"},
+      "low_fire_temperature_threshold_from_burnout_fuel_5": {"name": "Low-fire temperature (from Burnout, fuel 5)"},
+      "low_fire_temperature_threshold_from_shut_down_fuel_1": {"name": "Low-fire temperature (from Shut down, fuel 1)"},
+      "low_fire_temperature_threshold_from_shut_down_fuel_2": {"name": "Low-fire temperature (from Shut down, fuel 2)"},
+      "low_fire_temperature_threshold_from_shut_down_fuel_3": {"name": "Low-fire temperature (from Shut down, fuel 3)"},
+      "low_fire_temperature_threshold_from_shut_down_fuel_4": {"name": "Low-fire temperature (from Shut down, fuel 4)"},
+      "low_fire_temperature_threshold_from_shut_down_fuel_5": {"name": "Low-fire temperature (from Shut down, fuel 5)"},
+      "low_fire_temperature_threshold_shut_down": {"name": "Low-fire temperature (Shut down)"},
+      "low_fire_timeout": {"name": "Low-fire timeout"},
+      "low_fire_to_burning_temperature_threshold_fuel_1": {"name": "Low fire to burning temperature (fuel 1)"},
+      "low_fire_to_burning_temperature_threshold_fuel_2": {"name": "Low fire to burning temperature (fuel 2)"},
+      "low_fire_to_burning_temperature_threshold_fuel_3": {"name": "Low fire to burning temperature (fuel 3)"},
+      "low_fire_to_burning_temperature_threshold_fuel_4": {"name": "Low fire to burning temperature (fuel 4)"},
+      "low_fire_to_burning_temperature_threshold_fuel_5": {"name": "Low fire to burning temperature (fuel 5)"},
+      "low_fire_transition_delay": {"name": "Low-fire transition delay"},
+      "manual_air_duration": {"name": "Manual air duration"},
+      "manual_air_intake": {"name": "Manual air position"},
+      "maximum_core_temperature": {"name": "Maximum core temperature"},
+      "maximum_primary_flap_position_burning_power_1": {"name": "Maximum primary flap position (Burning, power 1)"},
+      "maximum_primary_flap_position_burning_power_2": {"name": "Maximum primary flap position (Burning, power 2)"},
+      "maximum_primary_flap_position_burning_power_3": {"name": "Maximum primary flap position (Burning, power 3)"},
+      "maximum_primary_flap_position_burning_power_4": {"name": "Maximum primary flap position (Burning, power 4)"},
+      "maximum_primary_flap_position_burning_power_5": {"name": "Maximum primary flap position (Burning, power 5)"},
+      "maximum_primary_flap_position_burnout_power_1": {"name": "Maximum primary flap position (Burnout, power 1)"},
+      "maximum_primary_flap_position_burnout_power_2": {"name": "Maximum primary flap position (Burnout, power 2)"},
+      "maximum_primary_flap_position_burnout_power_3": {"name": "Maximum primary flap position (Burnout, power 3)"},
+      "maximum_primary_flap_position_burnout_power_4": {"name": "Maximum primary flap position (Burnout, power 4)"},
+      "maximum_primary_flap_position_burnout_power_5": {"name": "Maximum primary flap position (Burnout, power 5)"},
+      "maximum_room_temperature_setpoint": {"name": "Maximum room temperature setpoint"},
+      "maximum_secondary_flap_position_burning_power_1": {"name": "Maximum secondary flap position (Burning, power 1)"},
+      "maximum_secondary_flap_position_burning_power_2": {"name": "Maximum secondary flap position (Burning, power 2)"},
+      "maximum_secondary_flap_position_burning_power_3": {"name": "Maximum secondary flap position (Burning, power 3)"},
+      "maximum_secondary_flap_position_burning_power_4": {"name": "Maximum secondary flap position (Burning, power 4)"},
+      "maximum_secondary_flap_position_burning_power_5": {"name": "Maximum secondary flap position (Burning, power 5)"},
+      "maximum_secondary_flap_position_burnout_power_1": {"name": "Maximum secondary flap position (Burnout, power 1)"},
+      "maximum_secondary_flap_position_burnout_power_2": {"name": "Maximum secondary flap position (Burnout, power 2)"},
+      "maximum_secondary_flap_position_burnout_power_3": {"name": "Maximum secondary flap position (Burnout, power 3)"},
+      "maximum_secondary_flap_position_burnout_power_4": {"name": "Maximum secondary flap position (Burnout, power 4)"},
+      "maximum_secondary_flap_position_burnout_power_5": {"name": "Maximum secondary flap position (Burnout, power 5)"},
+      "maximum_tertiary_flap_position_burning_power_1": {"name": "Maximum tertiary flap position (Burning, power 1)"},
+      "maximum_tertiary_flap_position_burning_power_2": {"name": "Maximum tertiary flap position (Burning, power 2)"},
+      "maximum_tertiary_flap_position_burning_power_3": {"name": "Maximum tertiary flap position (Burning, power 3)"},
+      "maximum_tertiary_flap_position_burning_power_4": {"name": "Maximum tertiary flap position (Burning, power 4)"},
+      "maximum_tertiary_flap_position_burning_power_5": {"name": "Maximum tertiary flap position (Burning, power 5)"},
+      "maximum_tertiary_flap_position_burnout_power_1": {"name": "Maximum tertiary flap position (Burnout, power 1)"},
+      "maximum_tertiary_flap_position_burnout_power_2": {"name": "Maximum tertiary flap position (Burnout, power 2)"},
+      "maximum_tertiary_flap_position_burnout_power_3": {"name": "Maximum tertiary flap position (Burnout, power 3)"},
+      "maximum_tertiary_flap_position_burnout_power_4": {"name": "Maximum tertiary flap position (Burnout, power 4)"},
+      "maximum_tertiary_flap_position_burnout_power_5": {"name": "Maximum tertiary flap position (Burnout, power 5)"},
+      "minimum_primary_flap_position_burning_power_1": {"name": "Minimum primary flap position (Burning, power 1)"},
+      "minimum_primary_flap_position_burning_power_2": {"name": "Minimum primary flap position (Burning, power 2)"},
+      "minimum_primary_flap_position_burning_power_3": {"name": "Minimum primary flap position (Burning, power 3)"},
+      "minimum_primary_flap_position_burning_power_4": {"name": "Minimum primary flap position (Burning, power 4)"},
+      "minimum_primary_flap_position_burning_power_5": {"name": "Minimum primary flap position (Burning, power 5)"},
+      "minimum_primary_flap_position_burnout_power_1": {"name": "Minimum primary flap position (Burnout, power 1)"},
+      "minimum_primary_flap_position_burnout_power_2": {"name": "Minimum primary flap position (Burnout, power 2)"},
+      "minimum_primary_flap_position_burnout_power_3": {"name": "Minimum primary flap position (Burnout, power 3)"},
+      "minimum_primary_flap_position_burnout_power_4": {"name": "Minimum primary flap position (Burnout, power 4)"},
+      "minimum_primary_flap_position_burnout_power_5": {"name": "Minimum primary flap position (Burnout, power 5)"},
+      "minimum_room_temperature_setpoint": {"name": "Minimum room temperature setpoint"},
+      "minimum_secondary_flap_position_burning_power_1": {"name": "Minimum secondary flap position (Burning, power 1)"},
+      "minimum_secondary_flap_position_burning_power_2": {"name": "Minimum secondary flap position (Burning, power 2)"},
+      "minimum_secondary_flap_position_burning_power_3": {"name": "Minimum secondary flap position (Burning, power 3)"},
+      "minimum_secondary_flap_position_burning_power_4": {"name": "Minimum secondary flap position (Burning, power 4)"},
+      "minimum_secondary_flap_position_burning_power_5": {"name": "Minimum secondary flap position (Burning, power 5)"},
+      "minimum_secondary_flap_position_burnout_power_1": {"name": "Minimum secondary flap position (Burnout, power 1)"},
+      "minimum_secondary_flap_position_burnout_power_2": {"name": "Minimum secondary flap position (Burnout, power 2)"},
+      "minimum_secondary_flap_position_burnout_power_3": {"name": "Minimum secondary flap position (Burnout, power 3)"},
+      "minimum_secondary_flap_position_burnout_power_4": {"name": "Minimum secondary flap position (Burnout, power 4)"},
+      "minimum_secondary_flap_position_burnout_power_5": {"name": "Minimum secondary flap position (Burnout, power 5)"},
+      "minimum_tertiary_flap_position_burning_power_1": {"name": "Minimum tertiary flap position (Burning, power 1)"},
+      "minimum_tertiary_flap_position_burning_power_2": {"name": "Minimum tertiary flap position (Burning, power 2)"},
+      "minimum_tertiary_flap_position_burning_power_3": {"name": "Minimum tertiary flap position (Burning, power 3)"},
+      "minimum_tertiary_flap_position_burning_power_4": {"name": "Minimum tertiary flap position (Burning, power 4)"},
+      "minimum_tertiary_flap_position_burning_power_5": {"name": "Minimum tertiary flap position (Burning, power 5)"},
+      "minimum_tertiary_flap_position_burnout_power_1": {"name": "Minimum tertiary flap position (Burnout, power 1)"},
+      "minimum_tertiary_flap_position_burnout_power_2": {"name": "Minimum tertiary flap position (Burnout, power 2)"},
+      "minimum_tertiary_flap_position_burnout_power_3": {"name": "Minimum tertiary flap position (Burnout, power 3)"},
+      "minimum_tertiary_flap_position_burnout_power_4": {"name": "Minimum tertiary flap position (Burnout, power 4)"},
+      "minimum_tertiary_flap_position_burnout_power_5": {"name": "Minimum tertiary flap position (Burnout, power 5)"},
+      "minimum_time_in_burning": {"name": "Minimum time in Burning"},
+      "minimum_time_in_off": {"name": "Minimum time in Off"},
+      "motor_fault_detection_delay": {"name": "Motor fault detection delay"},
+      "notifications_per_door_open_event": {"name": "Notifications per door-open event"},
+      "notifications_per_low_fire_event": {"name": "Notifications per low-fire event"},
+      "off_oxygen_threshold_shut_down": {"name": "Off oxygen threshold (Shut down)"},
+      "off_temperature_threshold_fuel_1": {"name": "Off temperature (fuel 1)"},
+      "off_temperature_threshold_fuel_2": {"name": "Off temperature (fuel 2)"},
+      "off_temperature_threshold_fuel_3": {"name": "Off temperature (fuel 3)"},
+      "off_temperature_threshold_fuel_4": {"name": "Off temperature (fuel 4)"},
+      "off_temperature_threshold_fuel_5": {"name": "Off temperature (fuel 5)"},
+      "off_temperature_threshold_shut_down": {"name": "Off temperature (Shut down)"},
+      "overheating_activation_delay": {"name": "Overheating activation delay"},
+      "overheating_alarm_heat_charge_threshold": {"name": "Overheating alarm threshold"},
+      "overheating_time_limit_before_service": {"name": "Overheating time limit before service"},
+      "overheating_trigger_margin": {"name": "Overheating trigger margin"},
+      "oxygen_integral_gain": {"name": "Oxygen integral gain"},
+      "oxygen_target_burning_power_1": {"name": "Oxygen target (Burning, power 1)"},
+      "oxygen_target_burning_power_2": {"name": "Oxygen target (Burning, power 2)"},
+      "oxygen_target_burning_power_3": {"name": "Oxygen target (Burning, power 3)"},
+      "oxygen_target_burning_power_4": {"name": "Oxygen target (Burning, power 4)"},
+      "oxygen_target_burning_power_5": {"name": "Oxygen target (Burning, power 5)"},
+      "oxygen_target_burnout_power_1": {"name": "Oxygen target (Burnout, power 1)"},
+      "oxygen_target_burnout_power_2": {"name": "Oxygen target (Burnout, power 2)"},
+      "oxygen_target_burnout_power_3": {"name": "Oxygen target (Burnout, power 3)"},
+      "oxygen_target_burnout_power_4": {"name": "Oxygen target (Burnout, power 4)"},
+      "oxygen_target_burnout_power_5": {"name": "Oxygen target (Burnout, power 5)"},
+      "power_level_count": {"name": "Power level count"},
+      "primary_air_flap_position_burning_power_1": {"name": "Primary air flap position (Burning, power 1)"},
+      "primary_air_flap_position_burning_power_2": {"name": "Primary air flap position (Burning, power 2)"},
+      "primary_air_flap_position_burning_power_3": {"name": "Primary air flap position (Burning, power 3)"},
+      "primary_air_flap_position_burning_power_4": {"name": "Primary air flap position (Burning, power 4)"},
+      "primary_air_flap_position_burning_power_5": {"name": "Primary air flap position (Burning, power 5)"},
+      "primary_air_flap_position_burnout_power_1": {"name": "Primary air flap position (Burnout, power 1)"},
+      "primary_air_flap_position_burnout_power_2": {"name": "Primary air flap position (Burnout, power 2)"},
+      "primary_air_flap_position_burnout_power_3": {"name": "Primary air flap position (Burnout, power 3)"},
+      "primary_air_flap_position_burnout_power_4": {"name": "Primary air flap position (Burnout, power 4)"},
+      "primary_air_flap_position_burnout_power_5": {"name": "Primary air flap position (Burnout, power 5)"},
+      "primary_air_flap_position_check_fire": {"name": "Primary air flap position (Check fire)"},
+      "primary_air_flap_position_door_open": {"name": "Primary air flap position (door open)"},
+      "primary_air_flap_position_firing_up": {"name": "Primary air flap position (Firing up)"},
+      "primary_air_flap_position_io_fault": {"name": "Primary air flap position (I/O fault)"},
+      "primary_air_flap_position_low_fire": {"name": "Primary air flap position (Low fire)"},
+      "primary_air_flap_position_off": {"name": "Primary air flap position (Off)"},
+      "primary_air_flap_position_overheating": {"name": "Primary air flap position (overheating)"},
+      "primary_air_flap_position_power_loss": {"name": "Primary air flap position (power loss)"},
+      "primary_air_flap_position_shut_down": {"name": "Primary air flap position (Shut down)"},
+      "primary_flap_oxygen_gain_burning": {"name": "Primary flap oxygen gain (Burning)"},
+      "primary_flap_oxygen_gain_burnout": {"name": "Primary flap oxygen gain (Burnout)"},
+      "primary_flap_temperature_gain_burning": {"name": "Primary flap temperature gain (Burning)"},
+      "primary_flap_temperature_gain_burnout": {"name": "Primary flap temperature gain (Burnout)"},
+      "primary_motor_end_stop_offset": {"name": "Primary motor end-stop offset"},
+      "primary_motor_travel_range": {"name": "Primary motor travel range"},
+      "restart_temperature_threshold_fuel_1": {"name": "Restart temperature (fuel 1)"},
+      "restart_temperature_threshold_fuel_2": {"name": "Restart temperature (fuel 2)"},
+      "restart_temperature_threshold_fuel_3": {"name": "Restart temperature (fuel 3)"},
+      "restart_temperature_threshold_fuel_4": {"name": "Restart temperature (fuel 4)"},
+      "restart_temperature_threshold_fuel_5": {"name": "Restart temperature (fuel 5)"},
+      "room_control_exit_hysteresis": {"name": "Room control exit hysteresis"},
+      "room_control_hysteresis_state_2": {"name": "Room control hysteresis (state 2)"},
+      "room_temperature_setpoint": {"name": "Room temperature setpoint"},
+      "room_temperature_target": {"name": "Room temperature target"},
+      "secondary_air_flap_position_burning_power_1": {"name": "Secondary air flap position (Burning, power 1)"},
+      "secondary_air_flap_position_burning_power_2": {"name": "Secondary air flap position (Burning, power 2)"},
+      "secondary_air_flap_position_burning_power_3": {"name": "Secondary air flap position (Burning, power 3)"},
+      "secondary_air_flap_position_burning_power_4": {"name": "Secondary air flap position (Burning, power 4)"},
+      "secondary_air_flap_position_burning_power_5": {"name": "Secondary air flap position (Burning, power 5)"},
+      "secondary_air_flap_position_burnout_power_1": {"name": "Secondary air flap position (Burnout, power 1)"},
+      "secondary_air_flap_position_burnout_power_2": {"name": "Secondary air flap position (Burnout, power 2)"},
+      "secondary_air_flap_position_burnout_power_3": {"name": "Secondary air flap position (Burnout, power 3)"},
+      "secondary_air_flap_position_burnout_power_4": {"name": "Secondary air flap position (Burnout, power 4)"},
+      "secondary_air_flap_position_burnout_power_5": {"name": "Secondary air flap position (Burnout, power 5)"},
+      "secondary_air_flap_position_check_fire": {"name": "Secondary air flap position (Check fire)"},
+      "secondary_air_flap_position_door_open": {"name": "Secondary air flap position (door open)"},
+      "secondary_air_flap_position_firing_up": {"name": "Secondary air flap position (Firing up)"},
+      "secondary_air_flap_position_io_fault": {"name": "Secondary air flap position (I/O fault)"},
+      "secondary_air_flap_position_low_fire": {"name": "Secondary air flap position (Low fire)"},
+      "secondary_air_flap_position_off": {"name": "Secondary air flap position (Off)"},
+      "secondary_air_flap_position_overheating": {"name": "Secondary air flap position (overheating)"},
+      "secondary_air_flap_position_power_loss": {"name": "Secondary air flap position (power loss)"},
+      "secondary_air_flap_position_shut_down": {"name": "Secondary air flap position (Shut down)"},
+      "secondary_flap_oxygen_gain_burning": {"name": "Secondary flap oxygen gain (Burning)"},
+      "secondary_flap_oxygen_gain_burnout": {"name": "Secondary flap oxygen gain (Burnout)"},
+      "secondary_flap_temperature_gain_burning": {"name": "Secondary flap temperature gain (Burning)"},
+      "secondary_flap_temperature_gain_burnout": {"name": "Secondary flap temperature gain (Burnout)"},
+      "secondary_motor_end_stop_offset": {"name": "Secondary motor end-stop offset"},
+      "secondary_motor_travel_range": {"name": "Secondary motor travel range"},
+      "shut_down_transition_delay": {"name": "Shut-down transition delay"},
+      "temperature_rise_calculation_window": {"name": "Temperature-rise calculation window"},
+      "tertiary_air_flap_position_burning_power_1": {"name": "Tertiary air flap position (Burning, power 1)"},
+      "tertiary_air_flap_position_burning_power_2": {"name": "Tertiary air flap position (Burning, power 2)"},
+      "tertiary_air_flap_position_burning_power_3": {"name": "Tertiary air flap position (Burning, power 3)"},
+      "tertiary_air_flap_position_burning_power_4": {"name": "Tertiary air flap position (Burning, power 4)"},
+      "tertiary_air_flap_position_burning_power_5": {"name": "Tertiary air flap position (Burning, power 5)"},
+      "tertiary_air_flap_position_burnout_power_1": {"name": "Tertiary air flap position (Burnout, power 1)"},
+      "tertiary_air_flap_position_burnout_power_2": {"name": "Tertiary air flap position (Burnout, power 2)"},
+      "tertiary_air_flap_position_burnout_power_3": {"name": "Tertiary air flap position (Burnout, power 3)"},
+      "tertiary_air_flap_position_burnout_power_4": {"name": "Tertiary air flap position (Burnout, power 4)"},
+      "tertiary_air_flap_position_burnout_power_5": {"name": "Tertiary air flap position (Burnout, power 5)"},
+      "tertiary_air_flap_position_check_fire": {"name": "Tertiary air flap position (Check fire)"},
+      "tertiary_air_flap_position_door_open": {"name": "Tertiary air flap position (door open)"},
+      "tertiary_air_flap_position_firing_up": {"name": "Tertiary air flap position (Firing up)"},
+      "tertiary_air_flap_position_io_fault": {"name": "Tertiary air flap position (I/O fault)"},
+      "tertiary_air_flap_position_low_fire": {"name": "Tertiary air flap position (Low fire)"},
+      "tertiary_air_flap_position_off": {"name": "Tertiary air flap position (Off)"},
+      "tertiary_air_flap_position_overheating": {"name": "Tertiary air flap position (overheating)"},
+      "tertiary_air_flap_position_power_loss": {"name": "Tertiary air flap position (power loss)"},
+      "tertiary_air_flap_position_shut_down": {"name": "Tertiary air flap position (Shut down)"},
+      "tertiary_flap_oxygen_gain_burning": {"name": "Tertiary flap oxygen gain (Burning)"},
+      "tertiary_flap_oxygen_gain_burnout": {"name": "Tertiary flap oxygen gain (Burnout)"},
+      "tertiary_flap_temperature_gain_burning": {"name": "Tertiary flap temperature gain (Burning)"},
+      "tertiary_flap_temperature_gain_burnout": {"name": "Tertiary flap temperature gain (Burnout)"},
+      "tertiary_motor_end_stop_offset": {"name": "Tertiary motor end-stop offset"},
+      "tertiary_motor_travel_range": {"name": "Tertiary motor travel range"}
+    },
+    "select": {
+      "actuator_test": {
+        "name": "Actuator test",
+        "state": {
+          "off": "Off",
+          "motor_1": "Motor 1",
+          "motor_2": "Motor 2",
+          "motor_3": "Motor 3",
+          "output_5": "Output 5",
+          "output_6": "Output 6"
+        }
+      },
+      "beeper_volume": {
+        "name": "Beeper volume",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "max": "Max"
+        }
+      },
+      "controller_language": {
+        "name": "Controller language",
+        "state": {
+          "english": "English",
+          "slovenian": "Slovenian",
+          "german": "German",
+          "italian": "Italian",
+          "french": "French",
+          "spanish": "Spanish",
+          "portuguese": "Portuguese",
+          "danish": "Danish",
+          "dutch": "Dutch",
+          "finnish": "Finnish",
+          "swedish": "Swedish"
+        }
+      },
+      "core_temperature_input_channel": {
+        "name": "Core temperature input channel",
+        "state": {
+          "not_applicable": "N/A",
+          "input_1": "Input 1",
+          "input_2": "Input 2",
+          "input_3": "Input 3",
+          "input_4": "Input 4",
+          "input_5": "Input 5",
+          "input_6": "Input 6"
+        }
+      },
+      "display_brightness": {
+        "name": "Display brightness",
+        "state": {
+          "off": "Off",
+          "low": "Low",
+          "medium": "Medium",
+          "high": "High",
+          "max": "Max"
+        }
+      },
+      "external_temperature_1_input_channel": {
+        "name": "External temperature 1 input channel",
+        "state": {
+          "not_applicable": "N/A",
+          "input_1": "Input 1",
+          "input_2": "Input 2",
+          "input_3": "Input 3",
+          "input_4": "Input 4",
+          "input_5": "Input 5",
+          "input_6": "Input 6"
+        }
+      },
+      "external_temperature_2_input_channel": {
+        "name": "External temperature 2 input channel",
+        "state": {
+          "not_applicable": "N/A",
+          "input_1": "Input 1",
+          "input_2": "Input 2",
+          "input_3": "Input 3",
+          "input_4": "Input 4",
+          "input_5": "Input 5",
+          "input_6": "Input 6"
+        }
+      },
+      "flue_temperature_input_channel": {
+        "name": "Flue temperature input channel",
+        "state": {
+          "not_applicable": "N/A",
+          "input_1": "Input 1",
+          "input_2": "Input 2",
+          "input_3": "Input 3",
+          "input_4": "Input 4",
+          "input_5": "Input 5",
+          "input_6": "Input 6"
+        }
+      },
+      "fuel_type": {
+        "name": "Fuel type",
+        "state": {
+          "soft_wood": "Soft wood",
+          "hard_wood": "Hard wood",
+          "pellets": "Pellets",
+          "custom_1": "Custom 1",
+          "custom_2": "Custom 2"
+        }
+      },
+      "heat_control_mode": {
+        "name": "Heat control mode",
+        "state": {
+          "fixed_power": "Fixed power",
+          "temperature_adjustment": "Temperature adjustment"
+        }
+      },
+      "input_1_type": {
+        "name": "Input 1 type",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output"
+        }
+      },
+      "input_2_type": {
+        "name": "Input 2 type",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output"
+        }
+      },
+      "input_3_type": {
+        "name": "Input 3 type",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output"
+        }
+      },
+      "input_4_type": {
+        "name": "Input 4 type",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output"
+        }
+      },
+      "io_5_mode": {
+        "name": "I/O 5 mode",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output"
+        }
+      },
+      "io_6_mode": {
+        "name": "I/O 6 mode",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output"
+        }
+      },
+      "lambda_probe_enabled": {
+        "name": "Lambda probe enabled",
+        "state": {
+          "disabled": "Disabled",
+          "enabled": "Enabled"
+        }
+      },
+      "led_display_brightness": {
+        "name": "LED display brightness",
+        "state": {
+          "minimum": "Minimum",
+          "level_1": "Level 1",
+          "level_2": "Level 2",
+          "maximum": "Maximum"
+        }
+      },
+      "power_level": {
+        "name": "Power level",
+        "state": {
+          "power_level_1": "Power level 1",
+          "power_level_2": "Power level 2",
+          "power_level_3": "Power level 3",
+          "power_level_4": "Power level 4",
+          "power_level_5": "Power level 5"
+        }
+      },
+      "reposition_motors_when_off": {
+        "name": "Reposition motors when Off",
+        "state": {
+          "disabled": "Disabled",
+          "enabled": "Enabled"
+        }
+      },
+      "resume_phase_after_door_open_burning": {
+        "name": "Resume phase after door open (Burning)",
+        "state": {
+          "off": "Off",
+          "firing_up": "Firing up",
+          "check_fire": "Check fire",
+          "burning": "Burning",
+          "burnout": "Burnout",
+          "low_fire": "Low fire",
+          "shut_down": "Shut down"
+        }
+      },
+      "resume_phase_after_door_open_burnout": {
+        "name": "Resume phase after door open (Burnout)",
+        "state": {
+          "off": "Off",
+          "firing_up": "Firing up",
+          "check_fire": "Check fire",
+          "burning": "Burning",
+          "burnout": "Burnout",
+          "low_fire": "Low fire",
+          "shut_down": "Shut down"
+        }
+      },
+      "resume_phase_after_door_open_check_fire": {
+        "name": "Resume phase after door open (Check fire)",
+        "state": {
+          "off": "Off",
+          "firing_up": "Firing up",
+          "check_fire": "Check fire",
+          "burning": "Burning",
+          "burnout": "Burnout",
+          "low_fire": "Low fire",
+          "shut_down": "Shut down"
+        }
+      },
+      "resume_phase_after_door_open_firing_up": {
+        "name": "Resume phase after door open (Firing up)",
+        "state": {
+          "off": "Off",
+          "firing_up": "Firing up",
+          "check_fire": "Check fire",
+          "burning": "Burning",
+          "burnout": "Burnout",
+          "low_fire": "Low fire",
+          "shut_down": "Shut down"
+        }
+      },
+      "resume_phase_after_door_open_low_fire": {
+        "name": "Resume phase after door open (Low fire)",
+        "state": {
+          "off": "Off",
+          "firing_up": "Firing up",
+          "check_fire": "Check fire",
+          "burning": "Burning",
+          "burnout": "Burnout",
+          "low_fire": "Low fire",
+          "shut_down": "Shut down"
+        }
+      },
+      "resume_phase_after_door_open_off": {
+        "name": "Resume phase after door open (Off)",
+        "state": {
+          "off": "Off",
+          "firing_up": "Firing up",
+          "check_fire": "Check fire",
+          "burning": "Burning",
+          "burnout": "Burnout",
+          "low_fire": "Low fire",
+          "shut_down": "Shut down"
+        }
+      },
+      "resume_phase_after_door_open_shut_down": {
+        "name": "Resume phase after door open (Shut down)",
+        "state": {
+          "off": "Off",
+          "firing_up": "Firing up",
+          "check_fire": "Check fire",
+          "burning": "Burning",
+          "burnout": "Burnout",
+          "low_fire": "Low fire",
+          "shut_down": "Shut down"
+        }
+      },
+      "room_control_return_phase": {
+        "name": "Room control return phase",
+        "state": {
+          "resume_previous_phase": "Resume previous phase",
+          "firing_up": "Firing up",
+          "check_fire": "Check fire",
+          "burning": "Burning",
+          "burnout": "Burnout",
+          "low_fire": "Low fire",
+          "shut_down": "Shut down"
+        }
+      },
+      "room_temperature_input_channel": {
+        "name": "Room temperature input channel",
+        "state": {
+          "not_applicable": "N/A",
+          "input_1": "Input 1",
+          "input_2": "Input 2",
+          "input_3": "Input 3",
+          "input_4": "Input 4",
+          "input_5": "Input 5",
+          "input_6": "Input 6"
+        }
+      }
+    },
+    "sensor": {
+      "active_power_level": {
+        "name": "Selected power level",
+        "state": {
+          "power_level_1": "Power level 1",
+          "power_level_2": "Power level 2",
+          "power_level_3": "Power level 3",
+          "power_level_4": "Power level 4",
+          "power_level_5": "Power level 5"
+        }
+      },
+      "active_room_temperature_setpoint": {"name": "Room temperature setpoint"},
+      "advice": {
+        "name": "Fuel advice",
+        "state": {
+          "no_advice": "No advice",
+          "add_wood": "Add wood",
+          "do_not_add_wood": "Do not add wood",
+          "do_not_add_pellets": "Do not add pellets",
+          "unrecognized": "Unrecognized"
+        }
+      },
+      "air_temperature": {"name": "Room temperature"},
+      "available_display_mask": {"name": "Available display options"},
+      "battery_voltage": {"name": "Battery voltage"},
+      "board_temperature": {"name": "Controller temperature"},
+      "burn_history_1": {
+        "name": "Burn details - latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "burn_history_10": {
+        "name": "Burn details - 10th latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "burn_history_2": {
+        "name": "Burn details - 2nd latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "burn_history_3": {
+        "name": "Burn details - 3rd latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "burn_history_4": {
+        "name": "Burn details - 4th latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "burn_history_5": {
+        "name": "Burn details - 5th latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "burn_history_6": {
+        "name": "Burn details - 6th latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "burn_history_7": {
+        "name": "Burn details - 7th latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "burn_history_8": {
+        "name": "Burn details - 8th latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "burn_history_9": {
+        "name": "Burn details - 9th latest",
+        "state_attributes": {
+          "average_core_temperature_c": {"name": "Average core temperature (°C)"},
+          "average_firebox_temperature_c": {"name": "Average firebox temperature (°C)"},
+          "average_flue_draft_pa": {"name": "Average flue draft (Pa)"},
+          "average_flue_gas_temperature_c": {"name": "Average flue gas temperature (°C)"},
+          "average_flue_oxygen_percent": {"name": "Average flue oxygen (%)"},
+          "average_heat_charge_percent": {"name": "Average heat charge (%)"},
+          "average_heat_output_kw": {"name": "Average heat output (kW)"},
+          "average_room_temperature_c": {"name": "Average room temperature (°C)"},
+          "average_water_temperature_c": {"name": "Average water temperature (°C)"}
+        }
+      },
+      "core_temperature": {"name": "Core temperature"},
+      "cumulative_overheating_duration": {"name": "Time spent overheating"},
+      "display_sensor_mask": {"name": "Selected display options"},
+      "draft": {"name": "Flue draft"},
+      "failed_ignition_count": {"name": "Failed ignition count"},
+      "firebox_temperature": {"name": "Firebox temperature"},
+      "flap_test_cycle_enabled": {
+        "name": "Flap test cycle enabled",
+        "state": {
+          "disabled": "Disabled",
+          "enabled": "Enabled"
+        }
+      },
+      "flue_gas_temperature": {"name": "Flue gas temperature"},
+      "flue_oxygen": {"name": "Flue oxygen"},
+      "heat_charge": {"name": "Heat charge"},
+      "heat_control_mode": {
+        "name": "Heat control mode",
+        "state": {
+          "fixed_power": "Fixed power",
+          "temperature_adjustment": "Temperature adjustment"
+        }
+      },
+      "heat_output": {"name": "Heat output"},
+      "input_1_configuration": {
+        "name": "Active input 1 type",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output",
+          "unrecognized": "Unrecognized"
+        }
+      },
+      "input_1_value": {"name": "Input 1 reading"},
+      "input_2_configuration": {
+        "name": "Active input 2 type",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output",
+          "unrecognized": "Unrecognized"
+        }
+      },
+      "input_2_value": {"name": "Input 2 reading"},
+      "input_3_configuration": {
+        "name": "Active input 3 type",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output",
+          "unrecognized": "Unrecognized"
+        }
+      },
+      "input_3_value": {"name": "Input 3 reading"},
+      "input_4_configuration": {
+        "name": "Active input 4 type",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output",
+          "unrecognized": "Unrecognized"
+        }
+      },
+      "input_4_value": {"name": "Input 4 reading"},
+      "input_5_configuration": {
+        "name": "Active I/O 5 mode",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output",
+          "unrecognized": "Unrecognized"
+        }
+      },
+      "input_5_value": {"name": "Input 5 reading"},
+      "input_6_configuration": {
+        "name": "Active I/O 6 mode",
+        "state": {
+          "not_applicable": "N/A",
+          "k_type": "K-Type",
+          "ntc": "NTC",
+          "pt100": "PT100",
+          "pt1000_low": "PT1000 Low",
+          "pt1000_high": "PT1000 High",
+          "lambda": "Lambda",
+          "tacho": "Tacho",
+          "switch": "Switch",
+          "analog_input": "Analog input",
+          "output": "Output",
+          "unrecognized": "Unrecognized"
+        }
+      },
+      "input_6_value": {"name": "Input 6 reading"},
+      "manual_air_time_remaining": {"name": "Manual air time remaining"},
+      "maximum_temperature": {"name": "Peak temperature"},
+      "motor_1_position": {"name": "Motor 1 position"},
+      "motor_2_position": {"name": "Motor 2 position"},
+      "motor_3_position": {"name": "Motor 3 position"},
+      "output_5_level": {"name": "Output 5 level"},
+      "output_6_level": {"name": "Output 6 level"},
+      "oven_temperature": {"name": "Oven temperature"},
+      "overheating_event_count": {"name": "Overheating count"},
+      "overheating_time_remaining": {"name": "Overheating time remaining before service"},
+      "raw_air_control_setting": {"name": "Raw air control setting"},
+      "regulator_position": {"name": "Air regulator position"},
+      "selected_fuel_profile": {
+        "name": "Selected fuel profile",
+        "state": {
+          "soft_wood": "Soft wood",
+          "hard_wood": "Hard wood",
+          "pellets": "Pellets",
+          "custom_1": "Custom 1",
+          "custom_2": "Custom 2"
+        }
+      },
+      "service_countdown_reset_value": {"name": "Service countdown reset value"},
+      "service_time_remaining": {"name": "Service time remaining"},
+      "status": {
+        "name": "Controller status",
+        "state": {
+          "standby": "Standby",
+          "firing_up": "Firing up",
+          "burning": "Burning",
+          "refill": "Refill",
+          "cooling": "Cooling",
+          "door_open": "Door open",
+          "overheating": "Overheating",
+          "safe_mode": "Safe mode",
+          "ignition": "Ignition",
+          "embers": "Embers",
+          "unrecognized": "Unrecognized"
+        }
+      },
+      "supply_voltage": {"name": "Supply voltage"},
+      "total_heat_delivered": {"name": "Total heat delivered"},
+      "water_temperature": {"name": "Water temperature"}
+    },
+    "switch": {
+      "automatic_air_intake": {"name": "Automatic air control"},
+      "room_temperature_control": {"name": "Room temperature control"}
+    }
+  }
+}
