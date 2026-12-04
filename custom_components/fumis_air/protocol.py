@@ -1,15 +1,15 @@
 """BLE register protocol for supported fireplace controllers."""
 
-from __future__ import annotations
-
 import asyncio
-import struct
-from collections.abc import Iterable, Iterator, Mapping, Sequence
+from collections.abc import Iterable, Iterator, Sequence
 from itertools import batched
+import struct
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from bleak import BleakClient
+
+    from .parameters import FanSettings
 
 SERVICE_UUID = "0000fff0-0000-1000-8000-00805f9b34fb"
 CHARACTERISTIC_ADDRESS_UUID = "0000fff1-0000-1000-8000-00805f9b34fb"
@@ -34,9 +34,7 @@ def register_batches(registers: Iterable[int]) -> Iterator[tuple[int, ...]]:
     return batched(sorted(set(registers)), WORDS_PER_REQUEST)
 
 
-def fan_setting(
-    value: int | None, settings: Mapping[str, int | bool]
-) -> tuple[bool, int] | None:
+def fan_setting(value: int | None, settings: "FanSettings") -> tuple[bool, int] | None:
     """Decode the mode and position from a valid packed fan-setting word."""
     valid_bits = settings["automatic_mask"] | settings["position_mask"]
     if value is None or value & ~valid_bits:
@@ -49,7 +47,7 @@ def fan_setting(
 
 def fan_position_percent(
     value: int | None,
-    settings: Mapping[str, int | bool],
+    settings: "FanSettings",
 ) -> int | None:
     """Convert a controller regulator position to the configured percentage scale."""
     if value is None:
@@ -60,7 +58,7 @@ def fan_position_percent(
 
 def fan_register_value(
     percent: int,
-    settings: Mapping[str, int | bool],
+    settings: "FanSettings",
     *,
     automatic: bool = False,
 ) -> int:
@@ -86,11 +84,15 @@ def decode_firmware_version(high: int, low: int) -> str | None:
     return version
 
 
-def encode_write(register: int, value: int, *, signed: bool = False) -> tuple[bytes, bytes]:
+def encode_write(
+    register: int, value: int, *, signed: bool = False
+) -> tuple[bytes, bytes]:
     """Encode a register write as repeated five-word address and value frames."""
+    if type(register) is not int or type(value) is not int:
+        raise FumisAirWriteError(
+            f"Register address and value must be integers: {register!r}, {value!r}"
+        )
     try:
-        if type(register) is not int or type(value) is not int:
-            raise TypeError("register address and value must be integers")
         address_word = register.to_bytes(2, "big")
         value_word = value.to_bytes(2, "big", signed=signed)
     except (TypeError, OverflowError) as err:
@@ -102,7 +104,7 @@ def encode_write(register: int, value: int, *, signed: bool = False) -> tuple[by
 
 
 async def write_encoded_register(
-    client: BleakClient, address_frame: bytes, value_frame: bytes
+    client: "BleakClient", address_frame: bytes, value_frame: bytes
 ) -> None:
     """Send already-validated address and value frames as one write."""
     async with asyncio.timeout(REGISTER_OPERATION_TIMEOUT_SECONDS):
@@ -112,25 +114,22 @@ async def write_encoded_register(
         )
 
 
-async def _write_address_frame(client: BleakClient, frame: bytes) -> None:
-    await client.write_gatt_char(
-        CHARACTERISTIC_ADDRESS_UUID, frame, response=True
-    )
+async def _write_address_frame(client: "BleakClient", frame: bytes) -> None:
+    await client.write_gatt_char(CHARACTERISTIC_ADDRESS_UUID, frame, response=True)
     await asyncio.sleep(REGISTER_SETTLE_SECONDS)
 
 
 async def read_register_batch(
-    client: BleakClient, registers: Sequence[int]
+    client: "BleakClient", registers: Sequence[int]
 ) -> dict[int, int]:
     """Read one group using the controller's FFF1/FFF2 transaction."""
-    frame = _REGISTER_WORDS.pack(
-        *registers, *([registers[-1]] * (WORDS_PER_REQUEST - len(registers)))
-    )
+    padding = (registers[-1],) * (WORDS_PER_REQUEST - len(registers))
+    frame = _REGISTER_WORDS.pack(*registers, *padding)
     async with asyncio.timeout(REGISTER_OPERATION_TIMEOUT_SECONDS):
         await _write_address_frame(client, frame)
         payload = await client.read_gatt_char(CHARACTERISTIC_DATA_UUID)
     try:
-        return dict(zip(registers, _REGISTER_WORDS.unpack(payload)))
+        return dict(zip(registers, _REGISTER_WORDS.unpack(payload), strict=False))
     except struct.error as err:
         raise FumisAirProtocolError(
             f"Expected a {_REGISTER_WORDS.size}-byte register response, received {len(payload)} bytes"

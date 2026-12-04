@@ -24,12 +24,13 @@
     }
   ],
   "categories": ["climate.thermostats_heating"],
-  "codeowners": [],
+  "codeowners": ["@Sopsy"],
   "config_flow": true,
-  "dependencies": ["bluetooth", "integration"],
+  "dependencies": ["bluetooth", "bluetooth_adapters", "integration"],
   "documentation": "https://github.com/sopsy/ha-fumis-air/blob/master/README.md",
+  "integration_type": "device",
   "iot_class": "local_polling",
   "issue_tracker": "https://github.com/sopsy/ha-fumis-air/issues",
   "requirements": [],
-  "version": "0.1.0"
+  "version": "1.0.0"
 }

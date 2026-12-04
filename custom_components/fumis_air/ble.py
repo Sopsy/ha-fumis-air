@@ -1,15 +1,17 @@
 """Bluetooth connection helpers for supported fireplace controllers."""
 
-from __future__ import annotations
-
 import asyncio
-import logging
 from collections.abc import AsyncIterator, Awaitable, Callable, Iterable
-from contextlib import asynccontextmanager, nullcontext
-from functools import partial
+from contextlib import asynccontextmanager
+import logging
 from typing import TYPE_CHECKING
 
-from bleak.exc import BleakError, BleakGATTProtocolError, BleakGATTProtocolErrorCode
+from bleak.exc import (
+    BleakCharacteristicNotFoundError,
+    BleakError,
+    BleakGATTProtocolError,
+    BleakGATTProtocolErrorCode,
+)
 from bleak_retry_connector import BleakClientWithServiceCache, establish_connection
 
 from .protocol import (
@@ -27,10 +29,7 @@ if TYPE_CHECKING:
 
 _LOGGER = logging.getLogger(__name__)
 CONTROLLER_ERRORS = (BleakError, OSError, FumisAirProtocolError)
-PAIRING_HELP = (
-    "Pair the controller on the Bluetooth adapter or ESPHome proxy used by Home Assistant. "
-    "See the integration README for pairing instructions."
-)
+_GATT_ERROR_PREFIX = "Bluetooth GATT Error "
 _PAIRING_ERRORS = (
     BleakGATTProtocolErrorCode.INSUFFICIENT_AUTHENTICATION,
     BleakGATTProtocolErrorCode.INSUFFICIENT_ENCRYPTION,
@@ -38,29 +37,51 @@ _PAIRING_ERRORS = (
 _PAIRING_TIMEOUT_SECONDS = 30
 
 
+class FumisAirPairingError(BleakError):
+    """The Bluetooth connection could not be secured."""
+
+
 def is_pairing_required(err: Exception) -> bool:
     """Recognize pairing-related ATT statuses, including ESPHome's plain errors."""
+    if isinstance(err, FumisAirPairingError):
+        return True
     if isinstance(err, BleakGATTProtocolError):
         return err.code in _PAIRING_ERRORS
     if not isinstance(err, BleakError):
         return False
     header, _, _ = str(err).partition(" description=")
-    return header.startswith("Bluetooth GATT Error ") and any(
+    return header.startswith(_GATT_ERROR_PREFIX) and any(
         header.endswith(f" error={code.value}") for code in _PAIRING_ERRORS
     )
 
 
-async def async_pair(client: BleakClient) -> None:
+def _is_link_loss(err: BaseException, client: "BleakClient | None") -> bool:
+    """Keep GATT and pairing errors distinct even when the backend disconnects."""
+    if not isinstance(err, BleakError) or isinstance(
+        err,
+        (
+            BleakCharacteristicNotFoundError,
+            BleakGATTProtocolError,
+            FumisAirPairingError,
+        ),
+    ):
+        return False
+    return (client is None or not client.is_connected) and not str(err).startswith(
+        _GATT_ERROR_PREFIX
+    )
+
+
+async def async_pair(client: "BleakClient") -> None:
     """Ask the Bluetooth backend to secure the current connection."""
     try:
         async with asyncio.timeout(_PAIRING_TIMEOUT_SECONDS):
             await client.pair()
     except (BleakError, OSError, NotImplementedError) as err:
         reason = str(err) or type(err).__name__
-        raise BleakError(f"Bluetooth pairing failed: {reason}. {PAIRING_HELP}") from err
+        raise FumisAirPairingError(reason) from err
 
 
-async def async_connect(ble_device: BLEDevice | None, address: str) -> BleakClient:
+async def async_connect(ble_device: "BLEDevice | None", address: str) -> "BleakClient":
     """Connect and validate the controller GATT profile."""
     if ble_device is None:
         raise ConnectionError("No connectable Bluetooth device is available")
@@ -72,19 +93,25 @@ async def async_connect(ble_device: BLEDevice | None, address: str) -> BleakClie
         timeout=15,
     )
     try:
-        service = client.services.get_service(SERVICE_UUID)
-        if service is None or any(
-            service.get_characteristic(uuid) is None
-            for uuid in (CHARACTERISTIC_ADDRESS_UUID, CHARACTERISTIC_DATA_UUID)
-        ):
-            raise FumisAirProtocolError("Missing controller register service or characteristics")
-    except Exception:
+        _require_register_service(client)
+    except BaseException:
         await async_disconnect(client)
         raise
     return client
 
 
-async def async_disconnect(client: BleakClient) -> None:
+def _require_register_service(client: "BleakClient") -> None:
+    service = client.services.get_service(SERVICE_UUID)
+    if service is None or any(
+        service.get_characteristic(uuid) is None
+        for uuid in (CHARACTERISTIC_ADDRESS_UUID, CHARACTERISTIC_DATA_UUID)
+    ):
+        raise FumisAirProtocolError(
+            "Missing controller register service or characteristics"
+        )
+
+
+async def async_disconnect(client: "BleakClient") -> None:
     """Disconnect cleanly and release the adapter connection slot."""
     if client.is_connected:
         try:
@@ -96,14 +123,15 @@ async def async_disconnect(client: BleakClient) -> None:
 class RegisterConnection:
     """Retain one BLE client and serialize register transactions."""
 
-    def __init__(self, connect: Callable[[], Awaitable[BleakClient]]) -> None:
+    def __init__(self, connect: "Callable[[], Awaitable[BleakClient]]") -> None:
+        """Initialize a connection with no active client."""
         self._connect = connect
         self._client: BleakClient | None = None
         self._lock = asyncio.Lock()
         self._pair_on_connect = False
         self._closed = False
 
-    async def async_get_client(self) -> BleakClient:
+    async def async_get_client(self) -> "BleakClient":
         """Return the client, reconnecting if lost, while in a transaction."""
         if self._client is None or not self._client.is_connected:
             self._client = await self._connect()
@@ -118,15 +146,20 @@ class RegisterConnection:
             await async_disconnect(client)
 
     @asynccontextmanager
-    async def async_transaction(self) -> AsyncIterator[BleakClient]:
+    async def async_transaction(self) -> "AsyncIterator[BleakClient]":
         """Serialize a client operation and discard broken or cancelled links."""
         async with self._lock:
             if self._closed:
                 raise ConnectionError("The controller entry is unloaded")
+            client = None
             try:
-                yield await self.async_get_client()
-            except (asyncio.CancelledError, *CONTROLLER_ERRORS):
+                client = await self.async_get_client()
+                yield client
+            except (asyncio.CancelledError, *CONTROLLER_ERRORS) as err:
+                lost_link = _is_link_loss(err, client)
                 await self.async_drop_client()
+                if lost_link:
+                    raise ConnectionError(str(err) or type(err).__name__) from err
                 raise
 
     async def async_shutdown(self) -> None:
@@ -136,17 +169,20 @@ class RegisterConnection:
             await self.async_drop_client()
 
     async def async_read_registers(
-        self, registers: Iterable[int], *, client: BleakClient | None = None
+        self, registers: Iterable[int], *, client: "BleakClient | None" = None
     ) -> dict[int, int]:
         """Read registers with per-frame locking unless already in a transaction."""
-        transaction = self.async_transaction if client is None else partial(nullcontext, client)
         values = {}
         for batch in register_batches(registers):
-            async with transaction() as connection:
+            if client is not None:
+                # A guarded write must not pair or retry halfway through its transaction.
+                values.update(await read_register_batch(client, batch))
+                continue
+            async with self.async_transaction() as connection:
                 try:
                     batch_values = await read_register_batch(connection, batch)
                 except BleakError as err:
-                    if client is not None or self._pair_on_connect or not is_pairing_required(err):
+                    if self._pair_on_connect or not is_pairing_required(err):
                         raise
                     self._pair_on_connect = True
                     await async_pair(connection)

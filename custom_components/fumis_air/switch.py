@@ -1,11 +1,12 @@
 """Controller setting switches for supported fireplace controllers."""
 
-from __future__ import annotations
-
 from homeassistant.components.switch import SwitchEntity
+from homeassistant.const import Platform
 
-from .identity import CatalogCoordinatorEntity, catalog_platform
+from .entity import CatalogCoordinatorEntity, catalog_platform_setup
 from .protocol import fan_setting
+
+PARALLEL_UPDATES = 1
 
 
 class FumisAirSwitch(CatalogCoordinatorEntity, SwitchEntity):
@@ -13,23 +14,27 @@ class FumisAirSwitch(CatalogCoordinatorEntity, SwitchEntity):
 
     @property
     def available(self) -> bool:
+        """Return whether a valid switch state was received."""
         return super().available and self.is_on is not None
 
     @property
     def is_on(self) -> bool | None:
+        """Return the switch state reported by the controller."""
         value = self.register_value
         if self.metadata.behavior == "air_control":
             setting = fan_setting(value, self.owner.profile.protocol["air_control"])
             return setting[0] if setting is not None else None
-        return None if value is None else bool(value & self.metadata.on_mask)
+        mask = self.metadata.on_mask
+        assert mask is not None
+        return None if value is None else bool(value & mask)
 
-    async def async_turn_on(self, **kwargs) -> None:
+    async def async_turn_on(self, **kwargs: object) -> None:
         """Enable the selected mode or user room-temperature control."""
-        await self.owner._async_set_control(self.metadata, True)
+        await self.owner.async_set_control(self.metadata, True)
 
-    async def async_turn_off(self, **kwargs) -> None:
+    async def async_turn_off(self, **kwargs: object) -> None:
         """Disable the selected mode or user room-temperature control."""
-        await self.owner._async_set_control(self.metadata, False)
+        await self.owner.async_set_control(self.metadata, False)
 
 
-async_setup_entry = catalog_platform("switch", FumisAirSwitch)
+async_setup_entry = catalog_platform_setup(Platform.SWITCH, FumisAirSwitch)

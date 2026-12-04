@@ -1,7 +1,5 @@
 """Controller overview and selected reading sensors."""
 
-from __future__ import annotations
-
 from datetime import timedelta
 
 from homeassistant.components.integration.sensor import IntegrationSensor
@@ -10,75 +8,57 @@ from homeassistant.components.sensor import (
     SensorEntity,
     SensorStateClass,
 )
-from homeassistant.const import UnitOfTime
+from homeassistant.const import Platform, UnitOfTime
 from homeassistant.core import HomeAssistant
 from homeassistant.helpers.entity_platform import (
-    AddEntitiesCallback,
+    AddConfigEntryEntitiesCallback,
     async_get_current_platform,
 )
 
 from . import FumisAirConfigEntry
-from .identity import CatalogCoordinatorEntity, catalog_entities, entity_unique_id
+from .entity import CatalogCoordinatorEntity, catalog_entities
+from .identity import entity_unique_id
 from .parameters import (
+    UNRECOGNIZED_STATE,
     ControllerEntityMetadata,
     decode_catalog_attributes,
-    decode_catalog_value,
-    validated_raw_value,
 )
 from .protocol import fan_position_percent
+
+PARALLEL_UPDATES = 0
 
 
 async def async_setup_entry(
     hass: HomeAssistant,
     entry: FumisAirConfigEntry,
-    async_add_entities: AddEntitiesCallback,
+    async_add_entities: AddConfigEntryEntitiesCallback,
 ) -> None:
     """Create all sensor entities in the selected controller profile."""
-    sensors = list(catalog_entities(entry, "sensor", FumisAirSensor))
+    sensors = list(catalog_entities(entry, Platform.SENSOR, FumisAirSensor))
     await async_get_current_platform().async_add_entities(sensors)
-    _async_add_total_heat_delivered(sensors, async_add_entities)
-
-
-def _async_add_total_heat_delivered(
-    sensors: list[FumisAirSensor],
-    async_add_entities: AddEntitiesCallback,
-) -> None:
-    """Add the cumulative energy sensor after its source is registered."""
-    source = next(
-        (sensor for sensor in sensors if sensor.metadata.entity_key == "heat_output"),
-        None,
-    )
-    if source is None or source.entity_id is None:
-        return
-
-    async_add_entities(
-        [
-            TotalHeatDeliveredSensor(
-                integration_method="trapezoidal",
-                name="Total heat delivered",
-                round_digits=3,
-                source_entity=source.entity_id,
-                unique_id=entity_unique_id(source.owner.config_entry, "total_heat_delivered"),
-                device_class=SensorDeviceClass.ENERGY,
-                unit_prefix="k",
-                unit_time=UnitOfTime.HOURS,
-                max_sub_interval=timedelta(minutes=5),
-                device=source.device_entry,
-            )
-        ]
-    )
+    for source in sensors:
+        if source.metadata.entity_key == "heat_output" and source.entity_id is not None:
+            async_add_entities([TotalHeatDeliveredSensor(source)])
+            break
 
 
 class FumisAirSensor(CatalogCoordinatorEntity, SensorEntity):
     """A register-backed controller sensor."""
 
-    def __init__(self, entry: FumisAirConfigEntry, metadata: ControllerEntityMetadata) -> None:
+    def __init__(
+        self, entry: FumisAirConfigEntry, metadata: ControllerEntityMetadata
+    ) -> None:
+        """Initialize display metadata and options for enum sensors."""
         super().__init__(entry, metadata)
-        if metadata.device_class:
+        if metadata.value_map is not None:
+            self._attr_device_class = SensorDeviceClass.ENUM
+            self._attr_options = list(
+                dict.fromkeys((*metadata.value_map.values(), UNRECOGNIZED_STATE))
+            )
+        elif metadata.device_class:
             self._attr_device_class = SensorDeviceClass(metadata.device_class)
         if metadata.state_class:
             self._attr_state_class = SensorStateClass(metadata.state_class)
-        self._attr_native_unit_of_measurement = metadata.native_unit_of_measurement
         self._attr_suggested_display_precision = metadata.suggested_display_precision
 
     @property
@@ -89,14 +69,11 @@ class FumisAirSensor(CatalogCoordinatorEntity, SensorEntity):
     @property
     def native_value(self) -> int | float | str | None:
         """Return the raw or scaled controller value."""
-        item = self.metadata
-        value = self.register_value
-        if item.entity_key == "regulator_position":
+        if self.metadata.entity_key == "regulator_position":
             return fan_position_percent(
-                validated_raw_value(item, value),
-                self.owner.profile.protocol["air_control"],
+                self.validated_value, self.owner.profile.protocol["air_control"]
             )
-        return decode_catalog_value(item, value)
+        return self.decoded_value
 
     @property
     def available(self) -> bool:
@@ -107,7 +84,25 @@ class FumisAirSensor(CatalogCoordinatorEntity, SensorEntity):
 class TotalHeatDeliveredSensor(IntegrationSensor):
     """Integrate Senso heat output into cumulative delivered energy."""
 
-    @property
-    def icon(self) -> str:
-        """Return the heat-energy icon instead of the Integral default."""
-        return "mdi:fire"
+    _attr_has_entity_name = True
+    _attr_translation_key = "total_heat_delivered"
+
+    def __init__(self, source: FumisAirSensor) -> None:
+        """Integrate the registered heat-output sensor and use a translated name."""
+        super().__init__(
+            integration_method="trapezoidal",
+            name=None,
+            round_digits=3,
+            source_entity=source.entity_id,
+            unique_id=entity_unique_id(
+                source.owner.config_entry, self._attr_translation_key
+            ),
+            device_class=SensorDeviceClass.ENERGY,
+            unit_prefix="k",
+            unit_time=UnitOfTime.HOURS,
+            max_sub_interval=timedelta(minutes=5),
+            device=source.device_entry,
+        )
+        # Use the translations instead of Integral's default name and icon.
+        del self._attr_name
+        del self._attr_icon

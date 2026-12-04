@@ -2,19 +2,48 @@
 
 Monitor your fireplace and adjust supported controls from Home Assistant. This unofficial integration connects to **Fumis AIR**, **Barbas Opti-Air**, **Austroflamm Air+Control**, and **Tulikivi Senso** over Bluetooth. Controller communication stays local.
 
+The Fumis WiRCU Wi-Fi module and other Fumis controllers are not supported by this integration.
+
+<!-- ha-marketplace:exclude-start -->
+![Fumis AIR icon](custom_components/fumis_air/brand/icon.png)
+<!-- ha-marketplace:exclude-end -->
+
 ## Install and connect
+
+<!-- ha-marketplace:exclude-start -->
+[![Open in Home Assistant Marketplace](https://my.home-assistant.io/badges/marketplace_repository.svg)](https://my.home-assistant.io/redirect/marketplace_repository/?owner=Sopsy&repository=ha-fumis-air&category=integration)
+<!-- ha-marketplace:exclude-end -->
 
 You need **Home Assistant 2026.12.0 or later** and a [Bluetooth adapter](https://www.home-assistant.io/integrations/bluetooth/) or an [ESPHome Bluetooth proxy](https://esphome.io/components/bluetooth_proxy/) with active connections enabled.
 
 1. Open **Settings → Marketplace → Add from link**. Add `https://github.com/sopsy/ha-fumis-air` and install **Fumis AIR**. Connect GitHub if Marketplace asks.
 2. Close the controller's phone app. If the controller requires a PIN, follow the [local adapter](#local-bluetooth-pairing) or [ESPHome proxy](#esphome-bluetooth-proxy) steps before continuing.
-3. Select your controller in the setup form, choose its model if asked, and confirm. If the form isn't open, use **Settings → Devices & services → Add integration** and search for **Fumis AIR**. Connection errors appear on the integration entry after you confirm.
+3. Select your controller in the setup form and make sure the model matches its label. If the form isn't open, use **Settings → Devices & services → Add integration** and search for **Fumis AIR**. Home Assistant checks communication before saving, but it can't verify the model. If the check fails, fix the problem and try again in the same form.
+
+## Change or remove a controller
+
+In **Settings → Devices & services**, open **Fumis AIR** and use the controller entry's menu:
+
+- **Reconfigure** corrects the model without removing the entry. Home Assistant checks communication before applying the change. Entities supported by both models keep their IDs; model-specific entities may change.
+- **Delete** removes the controller from Home Assistant and releases its connection. It doesn't reset or unpair the controller.
+
+The controller's Bluetooth address identifies it in Home Assistant. There's no separate network address to update when you change adapters or proxies.
 
 ## Readings and controls
 
 Open the controller's device page to see its entities. Optional controls and diagnostics may need to be enabled there first.
 
-- **Door open:** Use the `Door open` state of **Controller status** in automations. The status and enabled diagnostic inputs are both polled every second, but an input wired to the door contact can report the change without waiting for the controller to enter its `Door open` operating state. Confirm that the input reliably tracks the door before using it in an automation.
+| Entities | Fumis AIR, Barbas Opti-Air, Austroflamm Air+Control | Tulikivi Senso |
+| --- | --- | --- |
+| Status and temperatures | Controller status, core and flue gas temperatures, flue draft | Controller status, core and firebox temperatures, flue draft |
+| Air control | Automatic air control, manual air position | Automatic air control, manual air position, manual air duration (installer setting) |
+| Heating controls | Heat control mode, power level, room temperature target | Fuel type, room temperature setpoint, room temperature control |
+| Burn readings | Burn history | Burn history, fuel advice, heat charge, heat output, total heat delivered |
+| Diagnostics | Controller, motor and sensor faults; input readings | Controller, motor and sensor faults; input readings |
+| Installer maintenance | Reset event records, reset service timer, actuator test | Reset event records, reset service timer, actuator test, factory reset |
+
+See the [register profiles](custom_components/fumis_air/profiles/) for the full catalogs. Availability depends on controller settings and connected sensors.
+
 - **Input readings:** **Input 1 reading** through **Input 6 reading** are disabled by default and don't require installer access. Each enabled input polls every second. Enable only the inputs you need: extra Bluetooth requests can slow updates. **Core temperature** updates every 30 seconds.
 - **Air control:** Changing **Manual air position** switches to manual control. Turn **Automatic air control** back on to hand control back to the fireplace.
 - **Burn history:** Each burn shows its duration and recorded averages, but no timestamp. On Senso, **Burn details - latest** is enabled by default.
@@ -24,9 +53,28 @@ Fumis AIR, Barbas, and Austroflamm offer fixed-power and room-temperature contro
 
 Senso offers fuel selection, brightness and beeper presets, and a room-temperature setpoint. Its **Room temperature control** switch appears only if the installer enabled it on the controller; reload the integration after changing that setting.
 
+### Example: Notify when the door opens
+
+Paste this into a new automation in YAML mode and replace `sensor.fireplace_status` with your **Controller status** entity ID. The displayed state is **Door open** in English; use `door_open` in YAML.
+
+```yaml
+alias: Fireplace door opened
+triggers:
+  - trigger: state
+    entity_id: sensor.fireplace_status
+    to: "door_open"
+actions:
+  - action: persistent_notification.create
+    data:
+      title: Fireplace
+      message: The fireplace door is open.
+```
+
+The status and enabled diagnostic inputs are polled every second. An input wired to the door contact can report the change first; verify that it reliably tracks the door before using it instead.
+
 ### Installer access
 
-Use **Advanced controller access** in the integration options:
+Only Home Assistant administrators can change **Advanced controller access** in the integration options. The setting applies to the whole controller:
 
 - **Hidden** (default): Don't add installer settings or maintenance actions.
 - **View only**: Show installer entities without allowing writes.
@@ -34,7 +82,7 @@ Use **Advanced controller access** in the integration options:
 
 Enable the individual installer entities you need. Protected writes require standby, no sensor faults, and valid readings from 0 °C to 50 °C (inclusive): **Core temperature** and **Firebox temperature** on Senso, or **Flue gas temperature** on the other models.
 
-Maintenance actions include event and service-timer resets, actuator testing, and factory reset (Senso only). After a timed **Actuator test**, Home Assistant tries to stop the output automatically; **Off** also sends a stop command. Don't rely on a Bluetooth disconnect to stop a test. If stopping fails, check the controller before using the fireplace.
+Maintenance actions include event and service-timer resets, actuator testing, and factory reset (Senso only). An **Actuator test** runs for two seconds before Home Assistant tries to stop the output. **Off** sends a separate stop command; it can't interrupt a running test. Don't rely on a Bluetooth disconnect to stop a test. If stopping fails, check the controller before using the fireplace.
 
 ## Bluetooth pairing
 
@@ -85,13 +133,14 @@ Allow one slot for the passkey helper in addition to your proxy slots. Keep `aut
 ## Troubleshooting
 
 - **No controller found:** Close the phone app, check Bluetooth range, and confirm your adapter or proxy supports active connections. If the controller is already added, reload its entry rather than adding it again.
-- **Setup fails:** Check the error on the integration entry and verify that the selected model matches your controller. Home Assistant retries failed startup connections.
-- **Insufficient encryption (GATT error 15):** Check the PIN and the pairing setup for the adapter or proxy in use. Pairing on the host won't help if Home Assistant connects through a proxy.
+- **Setup fails:** Check the error in the confirmation form and verify that the selected model matches your controller. For an existing entry, check its error message; Home Assistant retries failed startup connections.
+- **Pairing fails:** Check the PIN and the pairing setup for the adapter or proxy in use. Pairing on the host won't help if Home Assistant connects through a proxy. For a configured controller that can no longer be paired, check **Settings → System → Repairs**. The warning clears when the controller can be read again.
 - **Want to use the phone app?** Disable the Fumis AIR integration entry to release the connection. Re-enable it after closing the app.
+- **Reporting an issue:** Choose **Download diagnostics** from the integration entry's menu. The report includes the model, integration settings, and available firmware and polling status. The integration doesn't export Bluetooth addresses, PINs, custom device names, or raw register values.
 
 ## Development
 
-The [register profiles](custom_components/fumis_air/profiles/) share definitions in `common.yaml`; each model supplies its differences.
+The [register profiles](custom_components/fumis_air/profiles/) share definitions in `common.yaml`; each model supplies its differences. Entity names and labels for state and option keys are in [`translations/en.json`](custom_components/fumis_air/translations/en.json).
 
 ### Design choices
 
@@ -118,3 +167,16 @@ Run the simulated Bluetooth read, write, and pairing tests from the repository r
 ```sh
 python -m unittest discover -s tests
 ```
+
+Run the full suite, branch coverage, and strict type checks with Python 3.14:
+
+```sh
+python -m pip install -r tests/requirements.txt ruff==0.17.6
+ruff check custom_components tests
+ruff format --check custom_components tests
+python -m mypy --strict custom_components/fumis_air
+python -m coverage run --branch --source=custom_components/fumis_air -m pytest tests
+python -m coverage report --show-missing
+```
+
+CI requires more than 95% coverage for each integration module and 100% for the config flow.

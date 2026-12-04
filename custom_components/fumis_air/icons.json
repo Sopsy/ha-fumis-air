@@ -1,0 +1,245 @@
+{
+  "entity": {
+    "button": {
+      "factory_reset": {
+        "default": "mdi:restore-alert"
+      },
+      "reset_event_records": {
+        "default": "mdi:history"
+      },
+      "reset_service_timer": {
+        "default": "mdi:timer-refresh-outline"
+      }
+    },
+    "number": {
+      "heat_output_reference": {
+        "default": "mdi:gauge-full"
+      },
+      "manual_air_duration": {
+        "default": "mdi:timer-cog-outline"
+      },
+      "manual_air_intake": {
+        "default": "mdi:valve"
+      },
+      "maximum_core_temperature": {
+        "default": "mdi:thermometer-chevron-up"
+      },
+      "room_temperature_setpoint": {
+        "default": "mdi:thermometer"
+      },
+      "room_temperature_target": {
+        "default": "mdi:thermometer"
+      }
+    },
+    "select": {
+      "actuator_test": {
+        "default": "mdi:cog-play-outline"
+      },
+      "beeper_volume": {
+        "default": "mdi:volume-high"
+      },
+      "controller_language": {
+        "default": "mdi:translate"
+      },
+      "display_brightness": {
+        "default": "mdi:brightness-6"
+      },
+      "fuel_type": {
+        "default": "mdi:fireplace"
+      },
+      "heat_control_mode": {
+        "default": "mdi:tune-variant"
+      },
+      "power_level": {
+        "default": "mdi:gauge"
+      }
+    },
+    "sensor": {
+      "active_power_level": {
+        "default": "mdi:gauge"
+      },
+      "active_room_temperature_setpoint": {
+        "default": "mdi:thermometer"
+      },
+      "advice": {
+        "default": "mdi:comment-text-outline"
+      },
+      "air_temperature": {
+        "default": "mdi:home-thermometer-outline"
+      },
+      "available_display_mask": {
+        "default": "mdi:monitor"
+      },
+      "battery_voltage": {
+        "default": "mdi:battery-outline"
+      },
+      "burn_history_1": {
+        "default": "mdi:history"
+      },
+      "burn_history_10": {
+        "default": "mdi:history"
+      },
+      "burn_history_2": {
+        "default": "mdi:history"
+      },
+      "burn_history_3": {
+        "default": "mdi:history"
+      },
+      "burn_history_4": {
+        "default": "mdi:history"
+      },
+      "burn_history_5": {
+        "default": "mdi:history"
+      },
+      "burn_history_6": {
+        "default": "mdi:history"
+      },
+      "burn_history_7": {
+        "default": "mdi:history"
+      },
+      "burn_history_8": {
+        "default": "mdi:history"
+      },
+      "burn_history_9": {
+        "default": "mdi:history"
+      },
+      "cumulative_overheating_duration": {
+        "default": "mdi:timer-outline"
+      },
+      "display_sensor_mask": {
+        "default": "mdi:format-list-checks"
+      },
+      "draft": {
+        "default": "mdi:weather-windy"
+      },
+      "failed_ignition_count": {
+        "default": "mdi:counter"
+      },
+      "firebox_temperature": {
+        "default": "mdi:thermometer-high"
+      },
+      "flap_test_cycle_enabled": {
+        "default": "mdi:cog-play-outline"
+      },
+      "flue_gas_temperature": {
+        "default": "mdi:smoke"
+      },
+      "flue_oxygen": {
+        "default": "mdi:molecule"
+      },
+      "heat_charge": {
+        "default": "mdi:gauge"
+      },
+      "heat_control_mode": {
+        "default": "mdi:tune-variant"
+      },
+      "heat_output": {
+        "default": "mdi:heat-wave"
+      },
+      "input_1_configuration": {
+        "default": "mdi:electric-switch"
+      },
+      "input_1_value": {
+        "default": "mdi:sine-wave"
+      },
+      "input_2_configuration": {
+        "default": "mdi:electric-switch"
+      },
+      "input_2_value": {
+        "default": "mdi:sine-wave"
+      },
+      "input_3_configuration": {
+        "default": "mdi:electric-switch"
+      },
+      "input_3_value": {
+        "default": "mdi:sine-wave"
+      },
+      "input_4_configuration": {
+        "default": "mdi:electric-switch"
+      },
+      "input_4_value": {
+        "default": "mdi:sine-wave"
+      },
+      "input_5_configuration": {
+        "default": "mdi:electric-switch"
+      },
+      "input_5_value": {
+        "default": "mdi:sine-wave"
+      },
+      "input_6_configuration": {
+        "default": "mdi:electric-switch"
+      },
+      "input_6_value": {
+        "default": "mdi:sine-wave"
+      },
+      "led_display_brightness": {
+        "default": "mdi:brightness-6"
+      },
+      "manual_air_time_remaining": {
+        "default": "mdi:timer-outline"
+      },
+      "maximum_temperature": {
+        "default": "mdi:thermometer-high"
+      },
+      "motor_1_position": {
+        "default": "mdi:engine-outline"
+      },
+      "motor_2_position": {
+        "default": "mdi:engine-outline"
+      },
+      "motor_3_position": {
+        "default": "mdi:engine-outline"
+      },
+      "output_5_level": {
+        "default": "mdi:export"
+      },
+      "output_6_level": {
+        "default": "mdi:export"
+      },
+      "oven_temperature": {
+        "default": "mdi:stove"
+      },
+      "overheating_event_count": {
+        "default": "mdi:counter"
+      },
+      "overheating_time_remaining": {
+        "default": "mdi:wrench-clock"
+      },
+      "raw_air_control_setting": {
+        "default": "mdi:code-braces"
+      },
+      "regulator_position": {
+        "default": "mdi:valve"
+      },
+      "selected_fuel_profile": {
+        "default": "mdi:fireplace"
+      },
+      "service_countdown_reset_value": {
+        "default": "mdi:wrench-clock"
+      },
+      "service_time_remaining": {
+        "default": "mdi:wrench-clock"
+      },
+      "status": {
+        "default": "mdi:information-outline"
+      },
+      "supply_voltage": {
+        "default": "mdi:flash"
+      },
+      "total_heat_delivered": {
+        "default": "mdi:fire"
+      },
+      "water_temperature": {
+        "default": "mdi:water-thermometer"
+      }
+    },
+    "switch": {
+      "automatic_air_intake": {
+        "default": "mdi:cog-sync-outline"
+      },
+      "room_temperature_control": {
+        "default": "mdi:thermostat"
+      }
+    }
+  }
+}
